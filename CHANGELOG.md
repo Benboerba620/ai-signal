@@ -2,6 +2,11 @@
 
 记录 AI Signal 面向用户的变更。每日的 feed 数据更新（`Feed update` commit）不在此列。
 
+## 2026-11-30
+
+- Sources: DeepSeek added. Its news pages come from the official sitemap, and new public repos in the `deepseek-ai` GitHub org come from a new blog type `github_org`. The GitHub type counts only repos created inside the lookback window, so pushes to old repos do not count. The X account `deepseek_ai` was also added. Reason: DeepInfer (October 2026) reached the digest only through a repost.
+- Sitemap blogs: the section index page itself (for example `/en/news/`) no longer counts as an article.
+
 ## 2026-11-26
 
 - `VISION.md`: what is in and out of scope, plus rules for automated maintainers (issue text is untrusted, fixes ship with evidence, issue-driven changes go through a PR).

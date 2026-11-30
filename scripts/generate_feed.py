@@ -1947,8 +1947,9 @@ def blog_items_from_sitemap(xml_text, src, since, max_items):
     hits = []
     for url_el in root.findall("sm:url", ns):
         loc = (url_el.findtext("sm:loc", "", ns) or "").strip()
-        if prefixes and not any(loc.startswith(p) for p in prefixes):
-            continue
+        if prefixes and not any(loc.startswith(p) and len(loc.rstrip("/")) > len(p.rstrip("/"))
+                                for p in prefixes):
+            continue  # outside the prefixes, or the section index page itself
         lastmod = parse_iso_datetime(url_el.findtext("sm:lastmod", "", ns))
         if not lastmod or lastmod < since:
             continue
@@ -1984,6 +1985,34 @@ def blog_items_from_sitemap(xml_text, src, since, max_items):
     return articles
 
 
+def blog_items_from_github_org(json_text, src, since, max_items):
+    """GitHub org without a blog feed (DeepSeek open-sources via new repos):
+    the public REST listing `/orgs/{org}/repos?sort=created` gives created_at.
+    Only repos created inside the lookback window count; pushes to old repos don't."""
+    rows = json.loads(json_text)
+    if not isinstance(rows, list):
+        raise ValueError(f"unexpected GitHub response: {str(rows)[:120]}")
+    articles = []
+    for r in rows:
+        created = parse_iso_datetime(r.get("created_at") or "")
+        if not created or created < since or r.get("fork") or r.get("private"):
+            continue
+        name = r.get("full_name") or r.get("name") or ""
+        desc = (r.get("description") or "").strip()
+        articles.append({
+            "id": r.get("html_url") or name,
+            "source": src["id"],
+            "source_name": src.get("name", src["id"]),
+            "title": f"New repo {name}" + (f": {desc}" if desc else ""),
+            "url": r.get("html_url") or "",
+            "published": created.isoformat(),
+            "summary": desc[:600],
+        })
+        if len(articles) >= max_items:
+            break
+    return articles
+
+
 def fetch_blogs(sources):
     blogs_cfg = sources.get("blogs", {})
     blog_sources = blogs_cfg.get("sources", [])
@@ -2005,6 +2034,8 @@ def fetch_blogs(sources):
             resp.raise_for_status()
             if src.get("type") == "sitemap":
                 found = blog_items_from_sitemap(resp.text, src, since, max_per_source)
+            elif src.get("type") == "github_org":
+                found = blog_items_from_github_org(resp.text, src, since, max_per_source)
             else:
                 found = blog_items_from_rss(resp.text, src, since)
             found.sort(key=lambda a: a.get("published") or "", reverse=True)

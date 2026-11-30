@@ -141,13 +141,14 @@
 >
 > 引用推文（quote tweet）会连同被引用的原推一起抓取和判定：分析师常用「转发 + 一句短评」的方式发表看法，实质内容全在被引用的那条里，只读本人正文既会误判相关性，也会让日报里只剩一句「Yep」。
 
-### 博客（4 家：3 家官方 + 1 家独立分析）
+### 博客（5 家：4 家官方 + 1 家独立分析）
 
 | 来源 | 抓取方式 |
 |------|----------|
 | [Anthropic](https://www.anthropic.com/news) | 官方 sitemap（Anthropic 无 RSS）+ 文章页真实发布日期过滤 |
 | [OpenAI](https://openai.com/news/) | 官方 RSS |
 | [Google DeepMind](https://deepmind.google/blog/) | 官方 RSS |
+| [DeepSeek](https://www.deepseek.com/en/news/) | 官方 sitemap 的 news 页 + 文章页发布日期过滤；另查 GitHub 组织 [deepseek-ai](https://github.com/deepseek-ai) 窗口内新建的仓库（DeepSeek 常直接开源仓库而不发博客，比如 2026-10 的 DeepInfer） |
 | [Stratechery](https://stratechery.com)（Ben Thompson） | 公开 RSS。免费周文给全文，付费的 Daily Update 只给一句话导语——日报按"他今天在谈什么 + 链接"呈现，不替他展开论点 |
 
 > 模型发布、产品上线、研究成果、安全框架，第一时间从官方渠道进日报，不等二手转述。Stratechery 是唯一的非官方源，日报里按"Ben Thompson 认为……"归属，不当作既定事实。每家每天最多 5 条，48 小时窗口。
