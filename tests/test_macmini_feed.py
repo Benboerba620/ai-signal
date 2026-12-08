@@ -47,6 +47,49 @@ class LocalRunnerTests(unittest.TestCase):
             self.assertEqual(git('show', 'HEAD:feeds/feed-x.json'), '{"original":true}')
             self.assertEqual(git('show', 'HEAD:feeds/transcripts/new.txt'), 'New transcript')
 
+    def test_ordinary_publish_prunes_expired_inactive_transcript_instead_of_failing(self):
+        from datetime import datetime, timedelta, timezone
+        with tempfile.TemporaryDirectory() as d:
+            remote, root, backups = Path(d)/'remote.git', Path(d)/'repo', Path(d)/'state/retention-backup'
+            root.mkdir()
+            def git(*args):
+                return local.command(['git', *args], root)
+            local.command(['git', 'init', '--bare', str(remote)], root)
+            git('init', '-b', 'main')
+            git('config', 'user.name', 'Test')
+            git('config', 'user.email', 'test@example.invalid')
+            (root/'scripts').mkdir()
+            # Stand-in for validate_feeds: refuse while the stale sidecar remains.
+            (root/'scripts/validate_feeds.py').write_text(
+                "import pathlib, sys\n"
+                "if pathlib.Path('feeds/transcripts/old.txt').exists():\n"
+                "    print('Invalid transcript retention index: old: expired transcript remains indexed')\n"
+                "    sys.exit(1)\n")
+            (root/'feeds/transcripts').mkdir(parents=True)
+            for path in local.PATHS[:-1]:
+                (root/path).write_text('{}\n')
+            past = (datetime.now(timezone.utc)-timedelta(days=3)).isoformat()
+            (root/'feeds/transcripts/old.txt').write_text('old\n')
+            (root/'feeds/transcripts/live.txt').write_text('live\n')
+            rows = [{'transcript_path': f'feeds/transcripts/{n}.txt', 'expires_at': past} for n in ('old', 'live')]
+            pilot.atomic_json(root/'feeds/feed-transcripts-index.json', {'retention_days': 14, 'transcripts': rows})
+            pilot.atomic_json(root/'feeds/feed-podcasts.json',
+                              {'podcasts': [{**rows[1], 'transcript_available': True}]})
+            git('add', '.')
+            git('commit', '-m', 'Initial')
+            git('remote', 'add', 'origin', str(remote))
+            git('push', '-u', 'origin', 'main')
+            with patch.object(local, 'RETENTION_DIR', backups), patch.object(local, 'ACTIONS', []):
+                head = local.checkpoint(root)
+                self.assertEqual(local.ACTIONS[-1]['kind'], 'expired_inactive_transcripts_pruned')
+            self.assertEqual(head, git('rev-parse', 'origin/main'))
+            tracked = git('ls-tree', '-r', '--name-only', 'HEAD')
+            self.assertNotIn('feeds/transcripts/old.txt', tracked)
+            self.assertIn('feeds/transcripts/live.txt', tracked)
+            self.assertTrue(any(p.read_text() == 'old\n' for p in backups.iterdir()))
+            index = json.loads(git('show', 'HEAD:feeds/feed-transcripts-index.json'))
+            self.assertEqual(index['transcripts'], [rows[1]])  # active row untouched, not renewed
+
     def test_local_proxy_exception_does_not_allow_private_audio_destinations(self):
         address = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('127.0.0.1', 12343))]
         with patch.object(pilot.socket, 'getaddrinfo', return_value=address):

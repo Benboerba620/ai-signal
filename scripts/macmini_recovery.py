@@ -86,12 +86,15 @@ def repair_timestamp(root, directory, command, actions):
     actions.append({'operation': 'queue', 'kind': 'timestamp_only_edit_restored', 'backup': saved})
 
 
-def prune_retention(root, directory, actions, at=None):
+def prune_retention(root, directory, actions, at=None, renew_active=True):
     """Apply the existing 14-day policy before the pre-generation checkpoint.
 
     Current feed timestamps are never touched. Active sidecars keep their
     existing bytes; verified active entries may renew the existing 14-day
     window. Inactive expired sidecars are backed up first. Unknown data stops.
+    renew_active=False (every ordinary publish) only removes records that are
+    both expired and absent from the current podcast list; active records stay
+    byte-for-byte unchanged.
     """
     at = at or now()
     index_path = root/'feeds/feed-transcripts-index.json'
@@ -116,7 +119,7 @@ def prune_retention(root, directory, actions, at=None):
         if expiry <= at and relative not in active:
             expired.append(record)
         else:
-            if expiry <= at:
+            if expiry <= at and renew_active:
                 if not path.is_file():
                     raise OperationError('invalid_artifacts')
                 text = path.read_text('utf-8')

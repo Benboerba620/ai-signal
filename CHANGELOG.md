@@ -2,6 +2,10 @@
 
 记录 AI Signal 面向用户的变更。每日的 feed 数据更新（`Feed update` commit）不在此列。
 
+## 2026-12-03
+
+- Daily publish (`macmini_feed.py --publish`): before validation, every publish now removes transcripts that are both past the 14-day retention and no longer in the current podcast list (originals backed up to `<state-dir>/<run>/retention-backup/`). Before, this only ran with `--auto-repair`, so one stale index row failed the whole 2026-12-03 round with `expired_retention`. Active transcripts are not touched or renewed on this path; unexpected index data is left for the validator to report as before.
+
 ## 2026-11-30
 
 - Sources: DeepSeek added. Its news pages come from the official sitemap, and new public repos in the `deepseek-ai` GitHub org come from a new blog type `github_org`. The GitHub type counts only repos created inside the lookback window, so pushes to old repos do not count. The X account `deepseek_ai` was also added. Reason: DeepInfer (October 2026) reached the digest only through a repost.

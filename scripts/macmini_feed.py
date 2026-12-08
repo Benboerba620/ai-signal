@@ -34,6 +34,7 @@ ACTIONS = []
 EVIDENCE = None
 JOURNAL = None
 REPAIR_DIR = None
+RETENTION_DIR = None  # backups for the always-on expired+inactive transcript prune
 
 
 def command(args, cwd=ROOT, timeout=120):
@@ -128,8 +129,20 @@ def checkpoint(root, scope='all'):
     if JOURNAL:
         pending = {'base': command(['git', 'rev-parse', 'HEAD'], root), 'files': manifest(root), 'scope': scope}
         pilot.atomic_json(JOURNAL, pending)
+    pruned = False
     if REPAIR_DIR and scope != 'arxiv':
-        recovery.prune_retention(root, REPAIR_DIR, ACTIONS)
+        pruned = recovery.prune_retention(root, REPAIR_DIR, ACTIONS)
+    elif RETENTION_DIR and scope != 'arxiv':
+        # Ordinary publish: drop only transcripts that are expired AND no
+        # longer in the current podcast list (backup first) so one stale
+        # index row cannot fail the whole round. Anything unexpected is left
+        # for validate_feeds to report exactly as before.
+        try:
+            pruned = recovery.prune_retention(root, RETENTION_DIR, ACTIONS, renew_active=False)
+        except (OperationError, OSError, ValueError, KeyError, TypeError) as exc:
+            ACTIONS.append({'operation': 'retention', 'kind': 'expired_inactive_prune_skipped',
+                            'error_type': getattr(exc, 'kind', type(exc).__name__)})
+    if pruned:
         if JOURNAL:
             pending['files'] = manifest(root)
             pilot.atomic_json(JOURNAL, pending)
@@ -188,7 +201,7 @@ def transcript_coverage(root, state):
 
 
 def run(args, root=ROOT):
-    global DEADLINE, ACTIONS, EVIDENCE, JOURNAL, REPAIR_DIR
+    global DEADLINE, ACTIONS, EVIDENCE, JOURNAL, REPAIR_DIR, RETENTION_DIR
     root, state_dir = Path(root).resolve(), Path(args.state_dir).resolve()
     if root == state_dir or root in state_dir.parents:
         raise RuntimeError('State/logs must be outside the checkout')
@@ -207,6 +220,7 @@ def run(args, root=ROOT):
         EVIDENCE = run_dir/'diagnostic.log'
         JOURNAL = state_dir/'publication.json' if args.publish else None
         REPAIR_DIR = run_dir/'repairs' if args.publish and getattr(args, 'auto_repair', False) else None
+        RETENTION_DIR = run_dir/'retention-backup' if args.publish else None
         report = {'started_at': health.now().isoformat(), 'scope': args.scope,
                   'publish': args.publish, 'commits': [], 'log_dir': str(run_dir)}
         code = 0
@@ -337,7 +351,7 @@ def run(args, root=ROOT):
                 health.notify(state_dir, report, getattr(args, 'notifier_module', None))
             finally:
                 (state_dir/'active.json').unlink(missing_ok=True)
-                DEADLINE, EVIDENCE, JOURNAL, REPAIR_DIR = None, None, None, None
+                DEADLINE, EVIDENCE, JOURNAL, REPAIR_DIR, RETENTION_DIR = None, None, None, None, None
                 signal.signal(signal.SIGTERM, previous_signal)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return code
@@ -345,7 +359,7 @@ def run(args, root=ROOT):
 
 def repair_transcripts(args, root=ROOT):
     """Manual bounded queue catch-up; never changes capture freshness/health."""
-    global DEADLINE, ACTIONS, EVIDENCE, JOURNAL, REPAIR_DIR
+    global DEADLINE, ACTIONS, EVIDENCE, JOURNAL, REPAIR_DIR, RETENTION_DIR
     root, state_dir = Path(root).resolve(), Path(args.state_dir).resolve()
     if root == state_dir or root in state_dir.parents:
         raise OperationError('invalid_state_directory')
@@ -400,7 +414,7 @@ def repair_transcripts(args, root=ROOT):
             pilot.atomic_json(directory/'report.json', report)
             pilot.atomic_json(state_dir/'latest-transcript-repair.json', report)
             (state_dir/'active.json').unlink(missing_ok=True)
-            DEADLINE, EVIDENCE, JOURNAL, REPAIR_DIR = None, None, None, None
+            DEADLINE, EVIDENCE, JOURNAL, REPAIR_DIR, RETENTION_DIR = None, None, None, None, None
             signal.signal(signal.SIGTERM, previous_signal)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return code

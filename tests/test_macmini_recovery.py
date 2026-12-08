@@ -113,6 +113,28 @@ class AutomaticRepairTests(unittest.TestCase):
             self.assertEqual(repair.stamp(records[0]['expires_at']), at+timedelta(days=14))
             self.assertFalse(repair.prune_retention(root, backups, actions, at))
 
+    def test_ordinary_publish_prunes_only_expired_inactive_and_leaves_active_untouched(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, backups = Path(directory)/'repo', Path(directory)/'backup'
+            at = repair.now(); old, current = self.retention(root, at)
+            index_path = root/'feeds/feed-transcripts-index.json'
+            current_record = json.loads(index_path.read_text())['transcripts'][1]
+            current.write_text('changed but active')  # no verification/renewal on this path
+            old_bytes = old.read_bytes(); actions = []
+            self.assertTrue(repair.prune_retention(root, backups, actions, at, renew_active=False))
+            self.assertFalse(old.exists()); self.assertTrue(current.exists())
+            self.assertTrue(any(p.read_bytes() == old_bytes for p in backups.iterdir()))
+            self.assertEqual(json.loads(index_path.read_text())['transcripts'], [current_record])
+            self.assertEqual(actions[-1]['kind'], 'expired_inactive_transcripts_pruned')
+            self.assertFalse(repair.prune_retention(root, backups, actions, at, renew_active=False))
+
+    def test_ordinary_publish_keeps_unexpired_inactive_transcripts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)/'repo'; at = repair.now(); old, _ = self.retention(root, at)
+            self.assertFalse(repair.prune_retention(root, root.parent/'b', [], at-timedelta(days=3),
+                                                    renew_active=False))
+            self.assertTrue(old.exists())
+
     def test_corrupt_active_text_and_unsafe_paths_stop_before_any_pruning(self):
         for mode in ['hash', 'path']:
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
