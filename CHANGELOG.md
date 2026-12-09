@@ -2,6 +2,13 @@
 
 记录 AI Signal 面向用户的变更。每日的 feed 数据更新（`Feed update` commit）不在此列。
 
+## 2026-12-09
+
+- Daily publish (`macmini_feed.py --publish`): every git call now carries the publisher identity (`ai-signal-box`), including `pull --rebase` and `rebase --abort`. Before, only `commit` had it. On 2026-12-09 the Mac mini had pushed `8b1de76` first, the rebase needed a committer, the run stopped with `Committer identity unknown`, and the checkout was left mid-rebase.
+- If the rebase still fails (for example a real content conflict), the runner now runs `git rebase --abort`, so the checkout is back on the local feed commit. It writes `<state-dir>/<run>/rebase-aborted.json` (local commit, upstream commit, conflicted paths) and fails with `publication_rebase_aborted`. The publication journal still points at the local commit, so the next run resumes the same publication. A rebase left over by a killed run is aborted the same way before the next publish starts.
+- Tests: `tests/test_macmini_publish_rebase.py` simulates the box and the mini pushing to one remote, with no git identity configured on the box.
+- Daily publish now restarts itself once when the preflight `git pull` brings new `scripts/` code. Before, the runner had already imported its modules, so the first run after a pushed fix still published with the old code. This is the most likely reason the 2026-12-03 retention prune did not run on 2026-12-09 at 04:00 (inferred from the feed history; the box run logs were not read): four transcripts expired more than 24 hours earlier stayed indexed, validation failed with `expired_retention`, and a copy checkout with the new code pruned them without trouble. The restart is not counted as a failure (no circuit increment, no alert), and an environment flag (`AI_SIGNAL_RESTARTED_AFTER_PULL`) allows only one restart. Recovery probes (`--auto-repair` with an open circuit) do not restart, because they have already used their one attempt per 24 hours.
+
 ## 2026-12-03
 
 - Daily publish (`macmini_feed.py --publish`): before validation, every publish now removes transcripts that are both past the 14-day retention and no longer in the current podcast list (originals backed up to `<state-dir>/<run>/retention-backup/`). Before, this only ran with `--auto-repair`, so one stale index row failed the whole 2026-12-03 round with `expired_retention`. Active transcripts are not touched or renewed on this path; unexpected index data is left for the validator to report as before.

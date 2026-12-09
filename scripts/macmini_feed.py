@@ -35,9 +35,24 @@ EVIDENCE = None
 JOURNAL = None
 REPAIR_DIR = None
 RETENTION_DIR = None  # backups for the always-on expired+inactive transcript prune
+# Every git call carries the publisher identity: a rebase replays commits and
+# needs a committer even when the checkout has no user.name/user.email.
+GIT_IDENTITY = ['-c', 'user.name=ai-signal-box', '-c', 'user.email=Benboerba620@users.noreply.github.com']
+# The producer's own modules are imported before preflight pulls origin/main.
+# When that pull changes scripts/, the run restarts once so the new code (for
+# example the retention prune) is what actually publishes. 2026-12-09: the
+# first run after a pushed fix kept running the old in-memory code.
+RESTART = 'restart_with_updated_code'
+RESTART_ENV = 'AI_SIGNAL_RESTARTED_AFTER_PULL'
+
+
+class CodeUpdated(Exception):
+    pass
 
 
 def command(args, cwd=ROOT, timeout=120):
+    if args and args[0] == 'git':
+        args = ['git', *GIT_IDENTITY, *args[1:]]
     network = args[0] in ('git', 'gh') and any(a in args for a in ('pull', 'push', 'fetch', 'list'))
     for attempt in range(3 if network else 1):
         remaining = DEADLINE - time.monotonic() if DEADLINE else timeout
@@ -65,7 +80,52 @@ def cloud_is_manual(workflow):
     return not any(line.startswith(('  schedule:', '  push:')) for line in workflow.splitlines())
 
 
+def rebase_in_progress(root):
+    # Read-only probe, kept out of command() so it never retries or logs.
+    for name in ('rebase-merge', 'rebase-apply'):
+        result = process(['git', 'rev-parse', '--git-path', name], cwd=root, timeout=30)
+        if not result.returncode and (Path(root)/result.stdout.strip()).exists():
+            return True
+    return False
+
+
+def abort_rebase(root, reason):
+    """Leave no half-finished rebase. Abort restores the local commit (nothing is
+    discarded); the publication journal still points at it, so the next run
+    resumes the same publication. A record is kept for manual review."""
+    record = {'reason': reason, 'at': datetime.now(timezone.utc).isoformat()}
+    for key, ref in (('local_commit', 'ORIG_HEAD'), ('upstream', 'FETCH_HEAD')):
+        try:
+            record[key] = command(['git', 'rev-parse', '--verify', '-q', ref], root)
+        except OperationError:
+            record[key] = None
+    try:
+        record['conflicted_paths'] = command(['git', 'diff', '--name-only', '--diff-filter=U'], root).splitlines()
+    except OperationError:
+        record['conflicted_paths'] = []
+    command(['git', 'rebase', '--abort'], root)
+    record['head_after_abort'] = command(['git', 'rev-parse', 'HEAD'], root)
+    if EVIDENCE:
+        pilot.atomic_json(EVIDENCE.parent/'rebase-aborted.json', record)
+    ACTIONS.append({'operation': 'publication', 'kind': 'rebase_aborted', 'reason': reason,
+                    'conflicted_paths': record['conflicted_paths']})
+    return record
+
+
+def rebase_onto_origin(root):
+    try:
+        command(['git', 'pull', '--rebase', 'origin', 'main'], root)
+    except OperationError as exc:
+        if rebase_in_progress(root):
+            abort_rebase(root, exc.kind)
+            raise OperationError('publication_rebase_aborted') from exc
+        raise
+
+
 def preflight_publish(root):
+    if rebase_in_progress(root):
+        # An earlier run was killed mid-rebase; restore its local commit first.
+        abort_rebase(root, 'stale_rebase_from_previous_run')
     if JOURNAL and JOURNAL.exists():
         recover_publication(root)
     if command(['git', 'status', '--porcelain'], root):
@@ -78,7 +138,11 @@ def preflight_publish(root):
             raise OperationError('unrecognized_local_edits')
     if command(['git', 'branch', '--show-current'], root) != 'main':
         raise OperationError('publication_branch_changed')
+    before = command(['git', 'rev-parse', 'HEAD'], root)
     command(['git', 'pull', '--ff-only', 'origin', 'main'], root)
+    after = command(['git', 'rev-parse', 'HEAD'], root)
+    code_changed = before != after and bool(
+        command(['git', 'diff', '--name-only', before, after, '--', 'scripts/'], root))
     if not cloud_is_manual((root/'.github/workflows/daily-digest.yml').read_text()):
         raise OperationError('cloud_writer_enabled')
     runs = json.loads(command(['gh', 'run', 'list', '-R', 'Benboerba620/ai-signal',
@@ -86,6 +150,16 @@ def preflight_publish(root):
                                '--json', 'status,databaseId'], root))
     if any(run['status'] != 'completed' for run in runs):
         raise OperationError('cloud_writer_active')
+    return code_changed
+
+
+def restart_if_updated(code):
+    """Replace this process with a fresh one so updated scripts are imported.
+    The env flag allows one restart only, so a bad pull cannot loop."""
+    if code == RESTART:
+        sys.stdout.flush()
+        os.execve(sys.executable, [sys.executable, *sys.argv], {**os.environ, RESTART_ENV: '1'})
+    return code
 
 
 def owned(path):
@@ -156,12 +230,11 @@ def checkpoint(root, scope='all'):
     if any(path not in PATHS[:-1] and not (path.startswith('feeds/transcripts/') and Path(path).suffix == '.txt') for path in staged):
         raise RuntimeError('Unexpected staged path; publication refused')
     if staged:
-        command(['git', '-c', 'user.name=ai-signal-box', '-c', 'user.email=Benboerba620@users.noreply.github.com',
-                 'commit', '-m', 'Feed update (Mac mini) '+datetime.now(timezone.utc).isoformat()], root)
+        command(['git', 'commit', '-m', 'Feed update (Mac mini) '+datetime.now(timezone.utc).isoformat()], root)
     if JOURNAL:
         pending['commit'] = command(['git', 'rev-parse', 'HEAD'], root)
         pilot.atomic_json(JOURNAL, pending)
-    command(['git', 'pull', '--rebase', 'origin', 'main'], root)
+    rebase_onto_origin(root)
     if JOURNAL:
         pending['commit'] = command(['git', 'rev-parse', 'HEAD'], root)
         pilot.atomic_json(JOURNAL, pending)
@@ -236,8 +309,12 @@ def run(args, root=ROOT):
             pilot.atomic_json(state_dir/'active.json', {'scope': args.scope, 'pid': os.getpid(),
                               'started_at': report['started_at'],
                               'deadline': (health.now()+timedelta(minutes=65)).isoformat()})
-            if args.publish:
-                preflight_publish(root)
+            probe = is_open or getattr(args, 'repair_attempt', False)
+            # A recovery probe has already spent its one 24h reservation, so it
+            # finishes on the loaded code instead of restarting.
+            if (args.publish and preflight_publish(root) and not probe and
+                    not os.environ.get(RESTART_ENV)):
+                raise CodeUpdated()
             engine = {'python': args.asr_python, 'transcriber': args.transcriber, 'model_cache': args.model_cache}
             if args.scope == 'all':
                 if not all(Path(value).exists() for value in engine.values()):
@@ -326,6 +403,11 @@ def run(args, root=ROOT):
             report['source_health'] = ('degraded' if report['current_failure_kinds'] or any(
                 feed['upstream_failure_count'] for feed in report['feeds'].values()) else 'ok')
             report['health'] = report['source_health']
+        except CodeUpdated:
+            # Not a failure: nothing was generated or committed yet. Leave the
+            # circuit, latest reports and alerts to the restarted process.
+            report.update(status=RESTART)
+            code = RESTART
         except (Exception, KeyboardInterrupt) as exc:
             kind = getattr(exc, 'kind', 'process_timeout' if isinstance(exc, subprocess.TimeoutExpired) else 'unknown_failure')
             report.update(status='failed', pipeline_health='failed', failure_kind=kind, error_type=type(exc).__name__)
@@ -339,6 +421,9 @@ def run(args, root=ROOT):
             report.update(finished_at=health.now().isoformat(), elapsed_seconds=round(time.monotonic()-started, 1),
                           recovery_actions=ACTIONS)
             try:
+                if code == RESTART:
+                    pilot.atomic_json(run_dir/'report.json', report)
+                    return code
                 try:
                     health.record(state_dir, report)
                 except (ValueError, TypeError, KeyError):
@@ -451,7 +536,7 @@ def main():
                 if (outcome in ('missed_or_failed_schedule', 'invalid_or_stale_artifacts') and
                         recovery.available(state_dir, scope) and recovery.allowed(ROOT, state_dir, scope, command)):
                     args.scope, args.publish, args.repair_attempt = scope, True, True
-                    return run(args)
+                    return restart_if_updated(run(args))
         return 0
     if args.reset_circuit:
         with (state_dir/'run.lock').open('a') as lock:
@@ -462,7 +547,7 @@ def main():
         return 0
     if args.scope == 'all' and not (args.transcriber and args.model_cache):
         parser.error('all scope requires existing --transcriber and --model-cache')
-    return run(args)
+    return restart_if_updated(run(args))
 
 
 if __name__ == '__main__':

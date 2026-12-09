@@ -139,7 +139,7 @@ class LocalRunnerTests(unittest.TestCase):
         self.assertEqual(command.call_count, 1)
 
     def test_publish_refuses_active_cloud_run(self):
-        with patch.object(local, 'command', side_effect=['', 'main', '', '[{"status":"in_progress"}]']):
+        with patch.object(local, 'command', side_effect=['', 'main', 'abc', '', 'abc', '[{"status":"in_progress"}]']):
             with self.assertRaisesRegex(RuntimeError, 'active'):
                 local.preflight_publish(local.ROOT)
 
