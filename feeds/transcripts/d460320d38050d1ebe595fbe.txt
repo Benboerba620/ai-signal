@@ -1,0 +1,682 @@
+One protein, seven hundred amino acids. That's the tweet. Like, you find the right seven hundred letters, it's like, you know, seven words to make someone fall in love, right? Like it's- [laughs]...
+seven hundred letters to, to cure every brain disease. That's why we're doing this. Our bread-and-butter experiment is if you test these one at a time, good luck.
+But what we do is we do an experiment where we inject a mixture, like hundreds of thousands of these. Mm-hmm. They all do their thing in the body.
+At the end of the experiment, we dissect out the whole body, but you dissect out every organ and then measure how much did each protein shell go to every organ.
+And that becomes an amazing AI problem because you have this sequence and you have this map, this very multidimensional thing of, did it go to the brain, to the liver, to the lung, the kidney, everywhere?
+You should picture many, many protein shells. They're all different. They all have a barcode, and this lets you do a parallel experiment. The analogy here is, uh, it's like, it's really like a GPU.
+We often hear about biology as data bottlenecked. Absolutely true. One approach to resolve that bottleneck is robots automate, just do many, many things in parallel. That's kind of like CPUs.
+I kind of like the fact that, you know, one talented lab staff at Dyno, just with their own hands, can do, like, an experiment that it would take, like, a massive warehouse full of robots to compete with in terms of the data generation bandwidth, but that's the power of multiplexing.
+Yeah. It's, uh, great to have, uh, Adrian Veres and Sam Sinayei from Dyno Therapeutics, co-founders, CSO, and head of machine learning. Uh, we'll hear a lot about your personal background in a bit.
+A quick background, Dyno is, uh, was founded to solve the platform and distribution problem of genetic medicines, which we'll hear more about, um, extensively.
+And I think i- one thing which I really like about Dyno is how much you love multiplexing crazy high throughput assays and then training very unconventional machine learning models on top of these.
+So anyway, uh, thanks for, uh, coming. Many of our guests talk about building models for bio. You guys build model for bio-- models for bio at a very high level.
+The thesis is, as I understand it, you can eliminate experiments by building good models and so that you can get faster to results. So can you tell me about a experiment that you were able to eliminate using your models?
+Yeah. Doing an experiment in a monkey takes a long time, and it's very expensive. What we have been able to do after multiple years of working on this problem, specifically at Dyno Therapeutics, is that we can
+design specific vehicles to deliver genes to go into a particular part of the body, and we can do that without having to do an experiment that used to take a year and up to a million dollars per, basically, attempt.
+And the purpose of this experiment is to be able to test whether you have successfully-- or first experiment is to discover candidate capsids to...
+That, basic capsids are protein shells that carry genes into different parts of the body. The purpose of this experiment is to discover which ones can go where you want them to go in the body.
+Uh, what we have managed to do is to take that discovery experiment entirely into a machine learning system, and that machine learning system directly proposes candidates that when you test them, they work better than anything a human could do using the same data and anything that we would have found in an equivalent discovery experiment.
+That is sort of a, a key example of what we've managed to do. This is a system we call Leap. Uh, we talked about it a couple of years ago, but is a very clean case of how this is possible with ML.
+So you completely eliminated that experiment, or you have fewer iterations? Like, how did that, how did that work? The, the way to think about it is you move forward in time.
+So for us, type of engineering we do is, like, the actual thing that's getting built is, like, really complicated.
+So the, the way to think about it is previously we would, you know, design two hundred thousand of them, test them, get all the data, pick out a handful to move into validation.
+And that exploration experiment takes about a year- I see... like Sam described. The step then is Sam's was like, "All right, let's just bet." Like, with these models
+in the validation experiment, it's great, you can pick the best ones, but I bet I can just actually design things that are gonna be even better without having to go through that funnel of, like, getting two hundred shots on goal and, like, picking the very best ones.
+And- And a shot on goal is with a non-human primate, or is it- It is, like, direct-- like, we-- it's a small validation experiment where you test tens of these- Yeah... and you go directly into the monkey.
+And, you know, Sam's w- Sam was like, "Great, let's do it." I was thinking- [laughs]... more like, "All right." I actually also said- Usually. [laughs] No, no. I was like, "Sound- sounds good. We'll-" Okay...
+you know, "We'll do it, but also, let's have the right, like, benchmarks," right? Like, let's have people look at the data, you know, come up with some idea.
+'Cause you look at the prior data, you come up with new ideas, have our best scientists actually put in some, like, you know, hypotheses that they themselves generated, and the models actually just did much better at, at this kind of challenge.
+And then, you know, then you apply this technique and what you learn from this into kinda iterated rounds of, of experiments, and we, we keep doing them as well. Yeah.
+Let me, let me put it this way, just for a much broader legibility. Imagine someone use-- gives you a million tweets that don't have above ten likes,
+and their expectation is that you come up with tweets that have above ten thousand likes.
+So the question is, how many of these tweets with ten likes do you need to see before you can propose something that has a lot of, a lot more likes than anything you have seen?
+What we've managed to do is that that first step of making a lot of initial ideas, we can eliminate that.
+And directly propose tweets that have a lot more likes than anything a human, having seen all those tweets, would be able to put out there. That is a fundamental- You're in the wrong business, man. [laughing] Yeah.
+[laughing] That's, that, that, that should-- that is something I haven't thought about, but- Just street bangers all the time. Like, that's the- Yeah, like bangers-only tweets. Okay. 'Cause the LEAP is bangers only.
+Okay. [laughing] Or maybe fifty-fifty.
+To be clear, I, I don't wanna overstate the performance of the system, but like about half of the stuff it does is better than anything we've seen before and better than any human in very low number of attempts, so twenty or something.
+Maybe for a bit more context, like the, the-- you have ten thousand or a hundred thousand or a million of these like ten liked tweets, the way you do this is like very slow and expensive.
+It's not like you just go on Twitter, and you scroll and just scrape, you know, a million tweets. You have to spend, well, let's say a million dollars and a year per round of this.
+But you were able to, in some sense, generate like a million candidates or something. Order of a million candidates? I don't know. What is it? In, in silico, we can generate order of billion candidates. Yeah, yeah.
+Um, in vivo, we in, in basically in the monkey- Yeah... we, in a discovery round, we typically, um, measure two hundred thousand or so, and so we have a bunch of that.
+But for many new attributes and specific profiles, we would need to do it its own discovery experiment.
+What we've seen in terms of generalization is that the model basically allows us to skip that discovery experiment that would have cost two hundred thousand, and without the two hundred thousand measurements and a year of experiments and a million dollars or so.
+Well, okay, why don't you explain how that experiment works?
+Do you have a capsid, and it goes in or, or, or with a gazillion different designs, and you dose the monkey, and then you see which things end up where you want them?
+Is that kind of the- Just even one higher level up- Yeah... why are we doing this- Yeah, great... in the first place?
+We are building genetic medicines, and for genetic medicines, what you're, what you need to do is you often know exactly what you want to do somewhere.
+Like, you, you essentially want to apply a hot patch to a living system. Mm-hmm. That's what a genetic medicine is. You have this- Sorry, real quick. So genetic medicine, oftentimes known as gene therapy.
+Or are those the same thing, or is this slightly different or a subclass? You could debate the, the semantics. Yes, gene ther-- all gene therapies are genetic medicines. Got it. Okay.
+I think, uh, some folks think of gene therapies as a very simple version of like y- a gene, gene replacement therapy.
+But, you know, if you are using CRISPR, anything that uses CRISPR is in the class of a genetic medicine, and th-there's variations of if it's in vivo or ex vivo.
+When you started, like, was the payload CRISPR, or was the payload just, like, a DNA, or was there-- you know, y-you're saying you can just do anything. The goal is this is a platform.
+You, you have a delivery system that you are working on.
+Exactly, and, and actually very intentionally for us, we are doing something pretty unusual for the space, which is we're specializing on one layer of infrastructure, which is the delivery- Mm-hmm...
+and then partnering with many different partners who have their own payloads, their own strategies.
+What they have in common is they need to get those payloads somewhere to, to, you know, apply the hot patch, and that's where we come in, and we develop that technology and, and bring it.
+And so what all of those delivery things have in common is you're gonna-- you wanna keep it simple. You're gonna inject something in an artery, it's gonna move around the whole body, and it's gonna reach a certain place.
+And depending where it reaches, it allows you to hotfix the brain or the muscle or something else, and that-- the challenge is you wanna hotfix just the right thing.
+You also don't want the process of this thing moving around your body causing chaos, and obviously, the immune system notices this, and you don't want that to, you know, make you sicker than the benefit you're trying to create.
+And so the, the trick for us is, is we wanna f-- you know, find these things. And in practice, this is quite-- it's actually very practical.
+It's a protein shell taken from a virus called a capsid, and, um, that protein shell packages DNA, and that DNA can be arbitrary instructions.
+Actually, the con-- you have very small constraints needed for that DNA to end up with-within that protein shell. And so that's what we're trying to do. And one of those things is one protein, seven hundred amino acids.
+That's the tweet. Like, you find the right seven hundred letters, it's like, you know, seven words to make someone fall in love, right? Like, it's seven hundred letters to, to cure every brain disease.
+That's why we're doing this. Problem is doing that is, like, really, really hard.
+But the advantage is we have this method of generating absolutely amazing, like, quantities of very high-quality data and methods to ingest all of that data and make really practical use of it.
+So in the key experiment, we-- like, our bread-and-butter experiment is if you test these one at a time, good luck. Yeah.
+But what we do is we do an experiment where we inject a mixture, like hundreds of thousands of these. Mm-hmm. They all do their thing in the body.
+At the end of the experiment, we dissect out the whole body, like every little- Body, in this case, monkey body, not a human body. Yeah. [laughs] Monkey bo- Yeah. Yeah...
+monkey body 'cause that's the best way of, of, uh, mimicking what we expect will happen in a human. This is also, you know, monkeys are-- it's kind of difficult that we're using them in bioresearch.
+This is probably the most value-- like, the-- what-- the bits of information we learn per monkey life here is, you know, one of, one of the highest you can imagine.
+But you dissect out every organ and then measure how much did each protein shell go to every organ. And that becomes an amazing
+AI problem, 'cause you have this sequence, and you have this map, this very multidimensional thing of did it go to the brain, to the liver, to the lung, the kidney, everywhere?
+Actually, you can e-- that's actually just the first layer. There's more specificity than that, and you just wanna optimize this problem.
+From a perspective of a more computational person Just for those of your audience who might still be like, "What is this about?"
+I just wanna lay this out that the way I think about it is every cell in your body has the same cookbook. That's the DNA. It has recipes to make different types of cells, your eyes, your brains, your muscles.
+It's the same cookbook, different pages, different recipes, and sometimes a part of that recipe is corrupt. We often know what is the problem, but we don't have a way to specifically
+go into that set of cells and deliver the recipe for those cells to do something that is the sort of the transcriptions, the, uh, proteins that are emerging out of those genes.
+And gene therapy is basically the approach, the philosophy is we're gonna put that, uh, page back in.
+You can think of small molecule, be like, "I'm gonna add seasoning to the recipe that's gone wrong and t- change the taste of it."
+Not all the way, I don't wanna overgeneralize to all small molecule, but in a lot of cases we're just adding seasoning. Gene therapy, we're just fundamentally going after the root cause,
+and that's one of the advantages of gene therapy because the underlying biology is clear, so you don't have to try things and see if I add salt, does the, does the recipe start working all of a sudden?
+Or taste, doesn't taste bad, et cetera.
+So that's the core thing we're trying to fix, and the core bottleneck is can you get the recipe to the right places and not confuse the rest of the cells in your body and not basically create a chaos in the body for giving a recipe to everyone?
+That's the, like- If you start putting Indian spices in, like, I don't know, French food, you're gonna... Actually, maybe that's not bad. [laughs] Yeah, maybe it's not bad.
+And that's wh- how a lot of the small molecule research, that's why it's so, such a high failure rate because it's hard to know what seasoning is gonna fix the thing that is not the root cause in many cases.
+That's actually-- By, by the way, the, the analogy actually feels very real.
+When you take a small molecule drug, you take Tylenol, you are adding this seasoning to everything, and the challenge of making small molecule drugs is it has to actually make one dish better, and it has to not mess up all the other dishes.
+And the fact that we can come up with any small molecules that do this is ac- kind of miraculous. [laughs] But that's actually why it's really hard.
+With genetic medicine, the nice thing is you can go in and essentially send an email to the right set of restaurants and being like, "Hey,
+when you make steak frites, like, this is the, this is the thing you should change." And that's just much more precise.
+The challenge is turns out that actually emailing just the French restaurants is kinda hard, and the restaurants will just, if you send them an email, they'll, like, start listening to it, so.
+They're very intelligent, but they're not, uh, don't have a lot of reasoning, so you, y- it's important to not confuse them. Just back to non-human primates for a minute.
+It strikes me, and maybe you talk about this, that there's like-- So the ethics of using non-human primates is very, you know, sort of debated and difficult.
+This fundamentally is a way to use fewer non-human primates in these kinds- Exactly... of experiments.
+So that you're kind of sacrificing a s- much smaller number of them in order to be able to skip a lot of those experiments and go-- and so that even if a campaign does require one, that it, you are hi- highly confident that it's, you're not gonna waste that opportunity.
+We get millions of experiments, hypotheses per animal. Very soon, we won't need them anymore, actually, 'cause very soon we'll have found the delivery, and we'll know how it translates to human.
+And at that point, act-- You know, and this is also a push from the FDA saying, like, "Hey, uh, you should really do this only when it, it matters, and it has a, a, a key unlock."
+But in this phase, the unlock is absolutely there. And in fact, one of the big challenges, especially with delivery, there's, like, an interesting biological reason for this.
+Especially with delivery, you can't count on conservation being as conserved, so if you just try to do this in mice, what you actually end up stuck.
+And there are, there are many examples in the field of someone making an amazing delivery vehicle to the mouse brain and then finding out, actually, this really only works in mice.
+And, and you actually then understand, I was like, oh, wow, you actually are using a key to enter the mouse brain that doesn't exist in primates, and that's too bad.
+Yeah, so just to add something maybe for ML people, it's in my head an alignment problem. So a tube is more misaligned than a mouse, is more misaligned than a monkey, and so on.
+So the alignment-- the, the problem you're trying to solve is human, but all of these sort of proxy objectives have some misalignment with the core objective that you have.
+So the farther you are, the more likely you are gonna optimize for the wrong thing, and this is a repeated issue in this field.
+We have seen multiple, like, early successes that did not translate later or had some translation problems. That is why using the gold standard primate experiments is, um, paramount.
+You cannot skip them at this time, but obviously the other core technology we built aside from machine learn- aside from machine learning is multiplexing.
+And one of the great things that this team has been able to do is to get multiplexing down really, really well.
+That is every measurement that you make, including those that don't work, gives you back a data point you can train on.
+Because you can distinguish, so difference between o- our approach to multiplexing and, say, directed evolution is directed evolution, you put stuff in, the stuff that survives at the very end, the top stuff, you get to take that out and look at that.
+They're often highly correlated. In our case, we get to control the diversity of our data and also know the things that didn't work. So just if you wanna talk about multiplexing a bit more, go on. Yeah.
+So I'm, I'm curious because we've talked about multiplexing kind of in the, the non-human primates, but d- so do you-- what is your multiplexing strategy? It's very fascinating.
+We get to exploit the very nature of the thing we're trying to build, right? So we're trying to build a protein shell that's gonna package a piece of DNA.
+So the trick we do, w- we've built this technology, is if you have a different protein shell, it can package a DNA that tells you what the protein shell around it is.
+Now, that's really powerful because the protein shell is the thing that's actually gonna determine how it works, like where it goes, what it does.
+But the DNA in our body is like in all of nature, the role of DNA is to serve as an in- information carrier. So in this case, it packages-- the information that it carries is the identity of the protein shell.
+And so if I, you know, dissect out this very specific piece of brain, the substantia nigra, which is the thing that matters in Parkinson's, and then I, you know, do the usual tricks of molecular biology to get to read the piece of DNA, I'm gonna read many pieces of DNA, and that is gonna directly be a physical measurement of the protein shells that made it to the substantia nigra, which is, you know, what I-- what we're looking for.
+And the nice thing is you can do this at a pretty high throughput. You can do this with hundreds of thousands of these in parallel.
+The reason we a- we've actually optimized that number to do what, what Sam just mentioned, which is to also have really good negative training data.
+So if something doesn't work, we wanna know that as well, so we can train on that.
+When you say it doesn't work, you mean it doesn't get to the organs, or it's like not even assembling properly, or it doesn't show up anywhere and we can't do anything? All, all, all of the above. Yeah.
+It turns out that, like, it's, it's, um-- I get pretty pissed off if we design something and it doesn't even assemble. The models have gotten very good at that. [laughs] Yeah.
+At like even, even very aggressive things that like, you know, are very different, but we can make them assemble. Reason it's really important for it to assemble is if, if it assembles, you can measure it in the primate.
+And then by default, it, you know, it by-- it might do its-- Doesn't work to me as often it does the default behavior of the thing we started with, which is maybe it homes to the liver. Everything goes to the liver?
+Yeah. So I can measure that it goes to the-- Well, the-- Everything-- This particular virus- Mm-hmm... is a liver virus, so it makes sense that it should- Oh, okay. Okay... go to the, the liver.
+This particular virus, meaning adeno-associated virus? Yes. Yes. Yeah. Okay. So it's a, it's liver- AAV, known as AAV. Known as AAV. Yes. So we, we stole the protein shell- Mm-hmm...
+that it uses, and goes to the liver, so but it doesn't work to me as it just doesn't go to the places I want it to go, the brain or the muscle. And but I wanna be able to measure that.
+The neat thing is the virus itself actually goes a little bit to the liver. It's not-- Sorry, to the brain and the muscle.
+It's not a ton, but it's enough that we've tuned the experimental parameters so that we can measure a decrease and get that negative, uh, training data. So back to the multiplexing.
+You've ha- got-- You should picture many, many protein shells, they're all different, they all have a barcode, and this lets you do a parallel experiment.
+The analogy here is, uh, it's like, it's really like a GPU, right? Like, you actually just have this, like, parallel execution over something. We often hear about biology as data bottlenecked. Absolutely true.
+One approach to resolve that bottleneck is robots automate, just do many, many things in parallel. That's kinda like CPUs. I kinda like the fact that, you know, one talented lab
+staff at Dyno, just with their own hands, can do, like, an experiment that it would take, like, a massive warehouse full of robots to, to, to compete with in terms of the data generation bandwidth.
+But that's the power of, of multiplexing and the, uh, the analogies to anybody in, you know, CS, going from CPU to GPU is, is actually exactly the right intuition. Also feels a bit like bitter lesson for data. Yeah.
+I've been thinking about that, and it's, it's sort of a, the method which scales, the method which wins is the one which scales. Yes. Uh, yeah. Agreed.
+But, but I, I guess you ultimately have to validate, so you can't just scale. You still need to do the, the grungy one at a time, no matter how parallel you start out with.
+Yeah, and, and that, that comes down to, you know, your-- what you want to do. Like, what we want to do is we wanna build technology that somebody who wants to make drugs can just plug and play that technology.
+And so they don't wanna look at a giant multiplex data set and, like, make decisions of, like, what looks good, shop in that data set.
+What they wanna see is, like, you take something really down to exactly how they would use it, and you show it how it would work in their hands. And that's its own separate body of work.
+It's a kind of deployment and depth that we've, you know, really specialized in as well, and is critical to, to the, the impact that we're able to have in the field. I guess that I have two questions.
+One, let's g- let's stick on non-human primates for a minute. So you said, you know, hopefully, in the near future, you will be able to skip non-human primates, uh, completely.
+What has been the translational failures that you f- think that you can overcome from non-human primate to human?
+It's actually, interestingly enough for gene delivery, it-- there hasn't been that much-- Like, the primate is a very good model. I'll explain why we can skip it. Actually, it's not- Yeah... it's,
+it's actually f- different than saying like, "Oh, we're just gonna learn this map, and we're gonna kind of ascend in, in silico, and we're just gonna be able to predict across."
+Like, we'll be able to do that too, but there's actually a, a simpler reason, which is genetic medicines are modular, and the protein shell determines where, where the stuff goes, and that's fully modular to the thing that's inside of it.
+So once you have-- Once you've done the comprehensive monkey experiment, once you've brought the molecule to the clinic, which to be clear, for our current mo- for our protein shells, hasn't happened yet, but it's gonna happen very soon, and we're super excited about that.
+Once you've done that, you can just count on that behavior. It's deter-- Like, that will happen again.
+So you don't have to go back and test time and time again, which is actually a little different from an antibody, which is every time you change an antibody-
+That molecule is going to go to different places and, you know, you may have a high degree of certainty, but you might want to check it and, and you just have to make this decision antibody by antibody.
+For the protein shell, once we actually have a very high degree of certainty, now you may put in a really completely new type of payload in it.
+You're gonna put the super CRISPR max, and you're like, "Whoa, this thing is crazy," and you should check how safe is it, and the best model is probably gonna be the primate.
+So there, there's gonna be a need to do it again, but compared to the twenty-- where we are now, in a few years, you know, most people will say like, "Great, I've got the comprehensive data.
+I know where these particles are gonna go, so I can just move." And, and we actually-- and, and importantly, this isn't just something we want or what drug developers want, it's something that regulators want.
+It's something that patients want because that monkey experiment is expensive,
+it's, it's long, and that's delaying the development of cures, and that's making the development of those cures more expensive, so it's slowing down the whole field.
+And everybody's aligned for when these conditions line up, which is coming essentially now, we'll just be able to move much faster. I, I would just add one thing.
+I think it's important to say what he's not saying is that there are no issues going from monkeys to humans. There are.
+There's cases of safety issues that show up quite a bit with especially older technology, where you have to inject a very high dose of the virus to be able to penetrate the tissues that you're targeting.
+And in general, that is something that gene therapy-- the gene therapy field has been
+sort of wrestling with for a long time, and that is something we take very seriously because a core part of us going sort of dep-- deep into the stack rather than just designing some, a capsid and calling it a win is that what we care about is to make a drug.
+We want to make a domain of medicine possible, and that
+requires trust on all of these like links in the chain, in, in-- especially patients, uh, who are really have no options today and you don't get that many shots to help them out.
+I think that is what, what Adrian is, uh, focusing on is like sort of the mechanistic approaches, the, the modularity, the fact that like a lot of the information can be reused. That is true.
+At the same time, that means safety information, safety profile can also be reused.
+A lot of other benefits come from this, but it's not the case that we're just saying, "Okay, once you've, uh, done the monkey experiment, there's no step left to make it work in humans."
+There is, and we are actively working on this and solving this. There is a world where you succeed so wildly that Dyno just, you know, closes up shop and you just have one magical platform you can just keep reusing.
+Well, the, the good news is we have lots of, lots of ideas for technology to build. [laughing] But delivery is, is like solvable. Yeah. Like at some point- Delivery is an engineering challenge. Is-- Exactly.
+It's- Exactly. You need the measurement. Yeah. Exactly. You need the ability to know what you're engineering, but it's actually in some sense not a science problem.
+Yeah, well- Or, I mean, depending on how you define it, yeah. There's, there's quite a, a few science components to it- Yeah...
+'cause part of it is we're in uncharted territory, so-- and, and-- but I think the, the core part is like with what we have in hand today, you can already build a completely new generation of therapeutics.
+With what we're validating today, that like the quality of that goes up and then at some point you will just have this like tool that's like a very solid base case. Does that mean you're done doing the engineering?
+No, because that's the neat part about medicine. It's just so diverse.
+There's so many different things and, you know, there are some places where actually with cancer you're fighting an evolutionary process that's gonna come up with-- It's gonna like-- You're gonna hit it in some way, it's gonna challenge you in a new way, so being able to have a, a dynamic design that's like responsive to that, that's gonna be a place we're gonna like keep engineering.
+Mm. But that's a very different state of a f-- you know, at some point for all brain genetic disease, there's just gonna be a solution and I think that's like super, super soon.
+And then there's, you know, new technologies to build. Everything we've learned doing that's gonna have, uh, many, many applications.
+Yeah, so maybe since you, you talked about our ambitions, I n-- must correct the record. [laughing] Uh, so we do not plan on closing up shop. At least my- [laughing] Our ambition is- No, no, no. I- I'm kidding.
+I'm all sorry. I'm sorry. Yeah. Yeah. I'm not actually saying you were thinking- No... but like you could imagine this world where- Yeah, that, that does-...
+you're doing such a good job that you now just have one platform, you just license it, end of story.
+I mean, that obviously you, you could im-- I can imagine that that is in some sense kinda dumb, is even if you have that, you can always do better, but- Yeah...
+you could sufficiently put yourself out of business in some way. Of course. Yeah. And, and I, I just wanna talk a little bit about in the world that- Yeah... we do a really good job, how do I want it to look like?
+Mm-hmm. Um, one way I think about it is like two hundred years ago, surgery was a dangerous domain of medicine. You would go there if you really had no good options.
+You could die very often from getting a surgical treatment. You can think about it as like having control over your anatomy.
+What we are trying to do is to give you control over your genes, and that is the idea of genetic medicine, giving you the tools to be able to do the same thing surgery do-- surgery does all over the body with genetic, uh, sort of delivery vehicles and payloads within that.
+What the sort of north star for this, what we call is genetic agency, the ability to take action at a genetic level, uh, to live a healthier life.
+That is the like core thing that we wanna get to, not just the brain, muscles, heart, and perhaps over time as it becomes safer and safer, places where people have-- typically don't think about gene therapy, but they have that option and that could be a better option for them.
+So and then also the other piece to say is that there might be sort of within population differences that, like, um, there are population groups that might not work, the system might not work for the first time we put it out there, um, so we need to expand to- More availability.
+We want to give agency to more people with this sort of domain of medicine that we are trying to create. So that's the like sort of North, North Star for the case that we are super successful in solving these problems.
+If I understand correctly, you-- the plan is, so you built this kind of map in non-human primates now, and you have some map that is like, okay, th-these capsids go to these different locations in the body, and it sounds like you have a, you-- sort of somebody has an IND using your platform to do...
+I don't know if you can talk about that or not, but, um, I'd love to hear about the details. But in any event, um, so that you're gonna
+get some validation that, oh, in a human, this actually goes where we think it should go. We were able to predict how, like, the dosage correctly, whatever.
+And then over time, you-- maybe you do that again and again in different locations in the body, so you start to dev-develop the direct map.
+So how do you collect valuable information from that process in which you cannot do these high multiplexed, uh, experiments? That is how the-- So when we originally started Dyno, uh, the process was quite black box.
+What it means is that you basically, uh, go into the body with many, many different, uh, examples. You don't think about what's happening underneath.
+You just get the signal back and try to make that signal as accurate as possible. You feed that into the machine learning algorithm, and that-- the machine learning algorithm gives you another answer.
+Over time, obviously, so when we started Dyno, there was no AlphaFold, there was no ESM, there was none of these tools. And- So it's twenty eighteen if I recall? Uh, we started in- Or twenty seventeen... twenty eighteen.
+Yes, I, m-myself and Eric, I-- me doing my PhD and Eric Kelsic, our CEO, who was a postdoc, which started this project, we started working on de-risking this at Harvard in twenty fifteen.
+So we were just sort of-- Eric's main insight was how to com-- like the emergence of high throughput DNA synthesis is paired with the emergence of these data-hungry models.
+So what can we do to sort of marry these two technologies, and then what problems can we solve? Back then, this was in the lab of George Church. There were different philosophies.
+One group was like, we should, uh, make algorithmic progress and then use a GFP or something that's easy to manipulate, but no one wants to use, and then improve the algorithms.
+Eric's key sort of counter-positioning was that we should use-- pick a protein that if we make even some progress on, a lot of people care about it, and also that protein is like can be m-manipulated in different ways for different drugs.
+So that's how we ended up on AAVs, because again, you can change it in different ways to go to different parts of the body. It's very complicated.
+By the sort of curse or sort of benefit of its complexity, basically, none of the tools that emerged in these past ten years solved the problem for us.
+So that meant we need a research team to think about how to solve this problem more generally. Initially, we started with black box algorithms.
+Actually, the first time I came up with an algorithm that showed fitness, uh, sort of effects, like changes in the effects of mutations on a protein was a VAE, so it's related to your logo.
+[laughs] So, uh, sort of the first, uh, ex-example of, uh, using, uh, a sort of latent space model to design a protein was, was that. And this was twenty- Twenty seventeen. Seventeen. Oh, it was twenty seventeen. Okay.
+Yeah. So- Yeah. So- So not a long time ago. So you actually-- the-- you-- like, your early models, like you had like a linear model, which actually got an awful lot of power out of just these large datasets.
+[laughs] That's a, that's a funny- Kind of shockingly large amount of insight, I think. Yeah, yeah. It- Yeah... it's funny.
+So maybe a little bit of, uh, academic gossip, but the reason that linear model ended up in that paper, that paper wasn't supposed to have any models, was that the science editor had heard we have a machine learning paper coming up.
+[laughs] They were refusing to publish the paper without us putting something machine learning-y in there. Oh, okay. And so we were like, "Okay, here is a re-" It was a referee number two. Yeah.
+No, it was a re- I don't think I've heard this story before.
+Yeah, yeah, no, that's-- So then we were like, "Okay, we're gonna put the linear model here," and then we have another paper coming up with Google that we were working on, like was doing actual machine learning stuff.
+And basically what happened was that science was like, "Oh, you had another paper? I don't want it anymore. Like I've already published my machine learning paper," even though originally they wanted that paper as well.
+Anyway, it was like a-- the sort of thing that made me leave academia, but- [laughs] Nonetheless, I was like, "Okay." That's a strong reaction.
+[laughs] Long story short, we first designed these algorithms to be black box. We didn't understand the underlying mechanism.
+As things like AlphaFold came into the picture, what they enabled us to was to have actual mechanistic hypothesis and exploit them in addition to the black box signal.
+So whether this capsid is binding to a specific receptor, whether it's not binding to another receptor. Combining this with in vitro, that is in the tube collection of data,
+fine-tuning these structure-based models, et cetera, that enabled us to build a mechanistic map that's no longer as black box. I would call it the gray box.
+That is, not only we get the signal of where did it end up, but we understand some of its interaction with diff-different components of the body.
+Once we can model those interactions well, we can also see how those core interactions affect the signal, and we can also see
+if we change the interactions by a little bit, so to m-- for instance, go from a mouse interaction to a sino interaction to a human interaction, how does it affect the composition of the capsid, et cetera, et cetera.
+So the core answer to your question is not only just collecting this data in the monkey, but building a mechanistic model of how you can switch different parts of the capsid without affecting the other Components of it enables us to do the translation to humans when the data from the human is not multiplexed.
+The data from the human is, like, just we have an understanding of the mechanisms that are
+d between the multiplex readout and the more low throughput readout.
+We do this sometimes between, um, mice and monkeys to see if we can do some of this translation.
+I'm not saying we have proven we can do that further into humans, but I mean, that's the core thesis about how to, how to approach this problem. So this is a, a pretty big evolution for- Yeah...
+I think this is sort of like flying double, uh, that's a double entendre there.
+But you started out thinking about this in terms of an evolutionary problem, and now you have said, "Okay, we, we don't actually need to just do things black box.
+We have enough tools now that we can somewhat interpret what's going on." And so, like, you can now assem- like, create, I, I guess, like, virtual assemblies of what these capsids should look like- Yes...
+given, and then you have, you can scale this up, and you have lots of data to validate at least how it works in primate, non-human, uh, primates and monkey-- or, and, uh, uh- Yeah... is it mice or something? Yeah. Yeah.
+And that gives you sort of this, like, way of generalization or translation and doing very, like, specific design that you couldn't do before. Yeah.
+And, and the core sort of curse of black box optimization has always been that things start to hallucinate out of distribution, and you don't know when you are hallucinating.
+And as I said in the beginning, when you're trying to go from tweets that got ten likes to tweets that got ten thousand likes, you have to push the model to start coming up with stuff that it's, like, not natural to it.
+And the question is how much you push to the edge of the cliff without falling off of it.
+These mechanistic sort of independent signals give you a sort of a bedrock to stop how f- deep you can fall because they will start telling you, like, this doesn't look right anymore.
+Like, what is this other model telling you? And so both with mechanism, but with structure, with all of these things, these tools allowed us to sort of build a sort of baseline that we know, like
+some, in some places that the black box algorithm is trying to, like, fool you, you can, like, trust that it's actually not correct.
+The- Uh, so that's the, that's the core thing that we are trying to solve with out-of-distribution design.
+A lot of what we did ear-early on at Dyno was, like, just do some of the most amazing practical research on, like, what does it mean to do black box design and not hallucinate in biology because a hallucination is a million-dollar experiment that, like, I needed to waste resources here.
+And that's why they pushed us to do Leap, which had, had such high hit rate because the hallucinations were highly controlled.
+I think we might have been able to push the models to be a little bit better with more failure even, but, like, that's the trade-offs you have to do in biology.
+The thing to add is also having that mechanistic understanding, it's not really optional, and it kinda goes back to choosing your problems well, having customers.
+You can imagine that if you've created a thing that looks-- that does something amazing, but somebody's planning to put this in a person, they're gonna ask, "How does it work?"
+And you can't just say, like, "Oh, this came up from a black box method. Sorry." [laughing] "You'll just have to trust me." Yeah. Right? Just do your best shot. Like, you better find out how it works. Yeah.
+And, and that, by the way, that's, like, wet, squishy discovery biology. You just have to, like, roll up your... Like, it-- when you f- like... And, and we've done it.
+Like, we have found things that do something completely new by binding to a completely new receptor to cross the blood-brain barrier that protects the brain from viruses, and you just have to do that work because
+that's what your customers need.
+And, and, like, that's ultimately coming down to it's not just about the models and the science, but it's also down to making something useful that others can use and just, like, move with, with confidence with.
+Real quick interjection. Blood-brain barrier for the audience. This is a important point for, I think, what you're trying to get at, right? Yeah. Yeah. So, so turns out, so your brain, pretty important. Yeah.
+Har-hard to argue with that. Interestingly, it's one of the organs that is the most protected from-- compared to other organs, and one of the layers of protection is actually in terms of what gets in through the blood.
+So when you look at the brain, you've got blood vessels.
+Like, the-- actually, if you look at the-- in certain ways of looking at it is your brain is mostly blood vessels 'cause it just uses so much energy, which requires blood flow.
+But the way the blood vessels do is you have these very strong filters.
+There, there's, like, essentially protection, a layer of shielding around the blood vessels that controls very precisely, very intentionally what makes it through through.
+So oxygen makes it through, sugars make it through, but bigger things actually get filtered out in a very specific way.
+One of the things, that thing is explicitly designed evolutionary for is to prevent viruses from getting in there. And so the trick we have is like- It's like how do you get a virus in there? Mm-hmm. Yeah. Exactly.
+That's our goal. Yeah. So we, you know, we make-- take these- Yeah... protein shells from viruses- Mm-hmm... and we gotta, like, find a way around it. There's some, some cool tricks you can pull.
+But, uh, yeah, that's, that's the core challenge. This is also, by the way, why making drugs for the target of the brain has been so hard, right? Like Alzheimer's, Parkinson's, there's these common diseases.
+There's many rare diseases. Actually, one of the challenges is actually just getting to the freaking thing with whether it's with se-- actually, even small molecules get excluded.
+Getting there safely so you can, you can even just try a hypothesis has been really hard, and it's also one of the reasons why gene therapy is gonna have such an impact there because once you cross it via the protein shell, now you can apply this, like, patch anywhere.
+Um, there's just a lot of things you can do with that. Uh, this is a virus. Our bodies are really good at identifying viruses and targeting them.
+How does this play into designing gene therapies or de-designing your delivery mechanism? Yeah. So that's a, a core challenge actually, interestingly.
+One way to- Summarize what we do is we apply machine learning to design viruses to do good things.
+One of the main challenges actually faced by the field, which we are-- turns out what we do also helps you solve this very core problem, is the protein shell comes from a virus that exists. You are exposed to it.
+You actually-- The reason it's used to deliver gene therapies is you never know when you have the infection of this virus. It, it's like the meekest virus, doesn't do anything. The immune system barely detects it.
+And when it does detect it, what the immune system does is it raises some antibodies that essentially neutralize it, so it just doesn't work. That's actually one of the challenges.
+Sam was mentioning certain populations that can't use gene therapies.
+That exists today, meaning if you've been exposed to this AAV in nature, and the-- between the four of us, two of us statistically have been exposed sufficiently that we have a neutralizing response, means that if I gave you a gene therapy with that virus, you-- it would just do nothing or maybe even be toxic if your immune system overreacts.
+And so the solution there is actually very simple, is figure out what does the immune system recognize on the thing that circulates in nature,
+and let's make sure that ours is different there so that when it comes into the body, it's new. But then does it-- You've taken a-- you've had a gene therapy using your fancy new shell.
+Does that mean that I can't have another one? Well, come-- And that's the second challenge. Yeah [laughs]. So redosing, that's also a separate specific challenge.
+You could solve that by just making another protein shell that is different, like reaches the same places. We think that's a, a core technological unlock that we are focused on- Mm-hmm. Yeah...
+because, like in my lifetime, I would like to have more than one gene therapy.
+Like, I would like to have one that preserves my muscle function really well as I age and one that also prevents dementia, and I don't wanna choose between those two.
+The neat thing there is for redosing, we, we can also bring to bear other technologies, right? Like, you could do something that when I give you the gene therapy, I can also maybe prevent your immune system.
+I can make it sleepy. Like knock down your V cells. Yeah, like prevent you from raising a, a strong adaptive response. So I can tr-- I can shape the problem so it's a little bit easier.
+But one of the components of that is absolutely like man- enough protein shells that you can just choose, uh, amongst a, a bigger set.
+The way I think about the distinction between the type of problems that you have to solve when you're doing this sort of immune evasion, which is not--
+I don't wanna trivialize the problem, but you're trying to change the surface of the capsid without changing its function.
+I think about it, if you were-- we went back to our example of the tweets, it's more like paraphrasing than it is like coming up with an entirely new tweet.
+A thing that I, I get sometimes when I think about the whole field, a lot of people are doing paraphrasing, pretending they're doing new designs. It's-- Paraphrasing is relatively easy. Uh, I think, uh,
+I'm not saying like it requires technical and engineering work, but it's not a property of really the algorithms, it's a property of the space that these sequences live in that you can do paraphrasing.
+And that's-- comes back to the linear model, for instance. Like a lot of times you can just do paraphrasing with a linear model just fine.
+So I always when I read any paper that pretends some sort of paraphrasing is a design, I'm like, "C- you-- can you have not done it with a linear model?"
+And very often that's missing as a baseline, so that's something to look at.
+But generally speaking, if you can paraphrase in very intelligence way-- intelligent ways that like are adding or removing a particular function with your control, that is hard.
+But if you're just paraphrasing, sometimes that's enough to get lucky and the immune system doesn't recognize it anymore.
+Just you, you can think about it as like a, the immune system might have a dictionary lookup of phrases it doesn't like, and as soon as you change them or like maybe the way it would make sense for now is like, uh, em dashes as a way to recognize this is a AI-generated thing.
+[laughs] So if you have an em dash- I was gonna say, I love em dashes. Yeah. It's, it makes- I swear, but I used to write so many em dashes and I'm like, uh, delete, delete. Yeah, exactly. It's like, yeah.
+So paraphrase it- Yeah... in a way then, so the immune system can detect the em dashes. So, um, yeah, it's, it's a different problem.
+We are working on both of these, but one of them is much more difficult than the other from my perspective.
+So, so going back to my question about humans and sort of-- So the, the answer that I understood was basically that you have a mechanistic understanding to some extent of how the capsid works, and so that when you have a,
+a trial with humans, then you're validating that mechanistic understand-- or adjusting that mechanistic understanding so that you can sort of propagate that information back into the mechanistic model, so that even with a small amount-- So there's like a lot of inductive bias that you've created that matches hopefully biology very well and you'll tweak based on human ic-- or human trials of a specific disease and then hopefully be able to map that into the mechanistic model so that you are improving y- on a very small amount of data.
+Is that kind of the- That captures it. I think the key part there is for genetic medicines, when it's time to go to human is actually when you have the highest degree of certainty.
+That to us comes down to the monkey experiments
+look, you know, absolutely perfect, and then you have a very, very rigorously tested hypothesis for how this thing works and that you expect it to, to translate to humans.
+That's the bar, you know, patients, people who want these set and their clinicians set and the people developing the drug set, but you do propagate that back from the data
+I do wanna point out that it's not crazy to imagine multiplexed experiments in people. It's a little bit tough to- Wait, experiments or- I, I-... like, like actual medicines?
+Actually both, but I think like it's, it's actually quite reasonable to expect somebody saying like, "Hey, is this thing safe enough?
+I would love to participate in a scientific experiment where inject me with this pool of things, and, you know, you could biopsy my muscle, or when I pass away, you can, you know, measure my brain and see where these things went."
+That's actually not crazy to consider, and, you know, I think there's quite a few people I think who, like, if they understood the impact and we had the certainty that it's safe, would be interested in doing that.
+I think that's actually gonna happen at some point, 'cause I think at some point we're gonna want to close the data generation loop. What would motivate someone to do that?
+I think there's a lot of people who wanna participate in the advancement of science, and like, in, in a sense, I think it's weird that-- to me, it's always been weird that we really understand this for like astronauts, right?
+Like we sort of entrust somebody to look at this thing and be like, "Yep, this is... If it works, it'll be really cool, advanced science. Also, I am putting myself at a- Extraordinary... like extraordinary risk." Yeah.
+But somehow we in medicine have a very different set of, of standards for these types of things, which by the way, I also understand because of the impact of disease and like the desire to, to like look for any solutions like may, may change how, you know, rationally you're approaching the problem.
+But I think a lot of people may just want to, to participate in that, and also, look, a lot of people, you know, get it that death is inevitable and, and people see it, and people may say like, "Hey, I, I would like-- " There's a, in fact, a study in California that's called the Last Gift Study, where people like explicitly participate in this mindset of I may pass soon, and I wanna make a, a last-- a lasting contribution to science, and how can that be done?
+And I think as these tech-- like as the value of doing this goes up and up, and we're at a big inflection point about it, I think the number of these things, uh, will also increase.
+Yeah, I mean, it's not just hypothetically, like we have people that have talked to us in the vicinity of these sort of problems and questions, and it's not just a purely hypothetical group of people that we're thinking about.
+So some of them obviously are struggling with terminal disease, et cetera, and that's sort of how-- what makes the risk-reward ratio different.
+I mean, one thing to say, I haven't thought about it before, but I think astronauts get a lot of recognition in society for doing such things.
+Obviously, we don't wanna encourage people to just take crazy risks, but I think if someone by themselves wants to do something like that, the, the recognition should also be there, and I think that's a, that's a brave thing to do for humanity.
+But again, like that's not-- I'm not advocating for it in a particular way. I'm always curious about, you know, what people are doing to use agentic AIs as part of their workflow.
+How is that, how is that playing into what you guys are doing? It's, uh, you also have several other, I think, models, ML models that we just haven't explored- Oh.
+like psi one, and can you talk about like kind of your current tech stack and how it's evolved- Yeah, yeah, yeah. given where you started? Yeah. Yeah.
+Let me, let me address the, uh, agentics question first, and we can come back to that- Mm-hmm. in a little bit.
+The way I think about it, when we originally started this conversation, we were like, okay, so these biomolecular models are trying to replace experiments and, um-- or at least reduce the number of experiments you have to do.
+What the core thing that agents do is, in my head, reduce the number of experts that you need to go to, to talk to, to be able to get the same task done.
+So I don't think they, at least in my experience so far, they have not replaced any experts.
+What we find is that when we get the same expert with access to more agents, I wanna hire more of them because they can do a lot more. It's not that I wanna hire less. Like my appetite for hiring has gone up, not down.
+Classic Jevons paradox. Yes, correct. So that is, uh, certainly true, but the core thing it does, especially in a field like gene therapy, you needed many experts to come together with different skills- Mm-hmm.
+to be able to do the same task, and today what we are finding is we can do it with fewer-- We can do multiple of the same attempts with fewer experts, but those experts are being covered by agents in what they're doing.
+The core thing that's challenging, and I think everyone has a sense of this, is can you trust the agent that the other expert's advice is not garbage? That those are not hallucinations.
+Like again, sort of a familiar problem for us where the model, we have to make sure it-- we trust it because we don't have as many bullets.
+We don't get to just do A/B tests and wake up tomorrow morning and see how it went. We need to actually do a large long-term experiment, and the same thing goes with our experts.
+Now, our tech stack has a collection of biomolecular models, and these have different strengths and weaknesses and different advantages. For instance, one of them is DinoSci.
+As we were sort of going this shift that I described from black box models to structure-based models and combining them, we realized, okay, actually the expertise we're gaining in structure-based models enables us to push
+some of that technology in directions that we care about more, and we have been collaborating with Nvidia, who's been a very great supporter of us from the beginning in terms of expertise and compute and many other collaborations that we have done with them.
+And so in a collaboration with them, we were like, okay, there's a s- part of this that is not sort of strategic to our business in terms of like we need this to be in-house and no one else can have access to.
+So we were like, okay, let's collaborate to train a model and release it. Open weights. And so that's what Psi was.
+Um, it's an open weight protein, mini-protein design model that is just has a different profile of the type of things it does well.
+So if you look at, say, recently Anthropic did a, like, agentic run of many of these models and tried them in the lab and see which one designed which mini-proteins better, what the answer was basically was there's no one model that does every type of protein best, and our model is just an additional one in the collection, I would say.
+But in some proteins that, especially in the class of proteins that we care about, it does pretty well. Your, your model has a very specific set of design choices which are different from- Yes...
+sort of the, the other models. And do you wanna talk about this real quick? Um, I- Or is maybe it's a detour? We'll come back to that. Yeah. We can- Yeah... we can come back to it.
+But, uh, so the stack here has multiple layers. The models that we have in-house is one of them, um, which are modeling biology.
+Then on top of it, there's an agentic layer that both coordinates and helps reason about the parts of the expertise that you might not have, for instance, uh, and that is called Phi.
+So Dino Psi and Dino Phi, they come together to enable any expert to use a biological model and get an experiment done.
+It's very popular internally right now, our Phi systems, with our experimental biologists who before never wanted to touch machine learning directly, and now they're doing hundreds of experiments themselves because it's mostly prompting, and it figures out their compute allocation, it figures out whether the sort of filters that you have on top of these generation methods are working.
+It figures out, um, even one of the things that we are thinking about, like figuring out, like, is there an IP problem around the space you're designing? Can we avoid that?
+Like, all of these things that, like, a molecular biologist doesn't wanna tho- think about. They don't wanna think about GPU allocation. It just solves it for them.
+So that's a layer of agentic use that we have built in-house. We are looking to sort of open it up to our network of partners, biotech partners in particular. Uh, but that is sort of the core thing.
+At Dino, we generally also use, uh, a lot of agents to do different things that you would imagine any company.
+We sort of try to be very forward with this if, if you have any thoughts about- Some challenges, though, with you can imagine we're designing viruses to go to the brain. Yeah. [laughs] You can imagine the refusals- Yeah.
+[laughs]... you get that until it, yeah. It's probably not very happy with you. Correctly. You know, perhaps. Yeah, yeah. Correctly. Uh, the, o- on the point of agentic applications,
+one thing that I feel very lucky to have seen is also the impact this has on s- parents building gene therapies for their family. Mm.
+That's, you know, speaking of astronauts in terms of brave people doing hard things- Interesting... that's a, a mission that's kind of amazing.
+People are doing it in cases where there might be 15 kids in the world that have this very specific disease, and what their geneticist tells them, and, and they, they talk about this publicly.
+Their geneticist tells them, like, "Hey, this is the course. Go home, love your kid, but there's nothing you can do." And there are some parents that say, "Mm, this-" No. You know, yeah. Yeah. [laughs] Dis- disagree.
+Yeah. And some of these efforts started before the AI era. Yeah. They've shown that it's possible. They've shown it takes this many years. In some cases, it takes 30 million.
+It's, like, you know, takes an amount of will that's incredible, and you can expect that that's inspired a lot of other people.
+And what I've seen is also in terms of reducing the number of experts, you could imagine, okay, so you're a software engineer, parent, this has happened, you wanna do something about it.
+Last time you took biology was gen ed in college.
+Now, you realize, like, all right, I need my molecular biologist, I need a doctor, I need, uh, somebody to talk to me about manufacturing, somebody to tell me about regulatory and, and more.
+And you could imagine the impact it has even just as, like, an education tool. Like, if you have your modern AI system tutor you so that you can have a productive conversation with these people- Yeah...
+or even just- I absolutely would do that- Right, like, like-... if I had to confront that kind of situation. Yeah, yeah. So, so they are, right? Yeah.
+Like, and, and, and, like, what's amazing for us is we get to work with these families 'cause they need delivery, and we're ready to, you know, we give it to them.
+But they're getting powered by this, and it's just very easy to extrapolate that, like, more and more for these pieces- Yeah... you can trust the agents more and more.
+And that also makes the expert's intervention easier because rather than going in with someone, they're like, "Wow, it's actually really hard for us to talk because we have no vocabulary in common," suddenly they go like, "Oh yeah, I understand your problem.
+I can, like, help and I can jump in." And that's, like, a, a form of amazing impact and, like, kind of unalloyed good of these systems that's, you know, only visible to the people- Yeah...
+in the genetic agency community.
+So, uh, but this actually, it strikes me that in particular gene therapy and your approach to it is enabling of this kind of precision medicine approach because you're completely decoupling the delivery from the payload.
+Yes. Right?
+So you, so that if you can trust that your delivery mechanism is you get it to the right place in the body, there's a very high likelihood, especially for, like, some terminally ill kid or something for whom the options have run out- Yeah...
+that there's a good, you know, that you have a reasonable probability that you'll be able to deliver the right payload to the right place.
+And as long as you trust the payload, then there, there's a, you know, sort of a, a hope that that might have a, have an impact. And so, like, precision medicine, it is kind of an unlock for that. Yeah.
+We to- totally agree. In fact, in fact, what's, to me, the analog- there's an interesting analogy between making drugs and tech and- One way to think about it is like, why is making drugs so hard, right?
+Like, you always hear about it- Yeah... and then it's like, and then you hear it's like, ah, translation this, that.
+One of the reasons, by the way, that's extremely hard is the analogy to tech is that every company that is developing a drug is going full stack from designing their own silicon, manufacturing their own silicon- [chuckles]...
+writing the code, and thinking about the commercialization. That like- Yeah... literally the whole stack.
+The reason for that is actually a bit of a systemic construction problem with the drug industry, which is the fact that the payoff for the whole stack is if you succeed at the whole thing. Yes.
+So that's, by the way, why just most things never make it to the finish line. Right. And a thing that helps is if you can modularize this thing. Yeah.
+So if you actually have layers that are like, "Yeah, we're just gonna fabricate the silicon. We're gonna design the silicon. We're actually gonna, you know, add an instruction set on top.
+We're actually gonna write software," you could just go much faster, which is one of the reasons tech has had this, the speed it has had for, for the last decades, and that's going to come to parts of medicine, and precision medicines, like genetic medicines, is the place where they're gonna leverage this most because the components are actually modular.
+Like, at the end of the day, if you're making a small molecule, you've got, like, 30 atoms to play with, and that's gonna determine where the thing goes, what it does. You make any change, it will change everything.
+And like, models will help reduce the uncertainty, but it's still not-- is gonna be- Yeah... very, very hard to make it modular.
+Going back briefly to the, the conversation about agentic workflows, I find it really fascinating that one of the things that agents are enabling is the person in the wet lab doing the experiments to actually have the informatio-information they need to quickly iterate, whereas they would have r-perhaps required a feedback
+l-cycle with a bunch of different people before they could make a good decision.
+I would say currently the delta between how much the agents can cover gaps for people who are computational is, uh, the agents give more advantages to computational people than I would say they give to wet lab people who are trying to, like, unblock themselves in the lab.
+At least that's my impression, is like the agents are less wise there in coding and math and machine learning. They probably can give you a lot more, uh, juice to give.
+But the, the place that at least internally at Dyno we see a lot is, like, exactly that. Like, a wet lab person trying to do a machine learning thing
+computationally, and they don't wanna set up a VM and install the dependencies and connect to our array cluster and do all of those things and then know how to calibrate the filters that, uh, we are using with protein and PNN, et cetera, et cetera, which is generating a protein.
+That is mostly being taken care of by the agents. The core thing is it's not just vanilla like Claude or ChatGPT. It's a lot of harnessing that we do to make sure you're not tricked into doing something dumb.
+The other direction, though, is that what's unique about Dyno is we are really making this multiplexed feedback loop efficient. So when you make a decision using an agent, that decision turns into an experiment.
+That trace of reasoning and that data comes back to our models and our agents and gets updated. So that is something that's different about both Psi and Phi and all of our platform, which is
+by usage and experimental data collection that's happening really fast, everything is getting better all the time.
+So as that happens, I think we're gonna get closer and closer to what you were just describing, where decisions in the lab as that trace gets collected, et cetera, can also be validated.
+The hypothesis can be validated through the feedback that you get from the physical world. That is something that Dyno is definitely working on.
+I am a little bit confused here because so far it seems like our primary data collection strategy we've talked about are these, like, long scale primate, maybe mouse. Yeah.
+Um, it sounds like you have a lot of something maybe that's much closer to like, like an in vitro or like a, like in a test tube- Yeah... assay where you're assembling things locally and, like, probing them somehow.
+Absolutely. Is it-- That seems like it probably should be large part of your platform. But yeah- Yeah... we haven't really talked about that. So when-- Yeah.
+So obviously, when you're trying to do things in the monkey, you build all this stack that builds, builds up to the monkey doing in vitro experiments of many different kinds with the same high throughput, much more higher throughput than what you can do in vivo in the monkey doing different things in vitro, in cell lines, and then in mice, for instance.
+That technology we had built as we're
+starting to move our protein, uh, modeling knowledge and sequence modeling knowledge sort of vertically to cover more of the needs of the gene therapy genetic medicine field as a whole, but also some other fields can benefit from this also directly because protein design is protein design.
+So, or sequence design in general, the same principles apply. What we have done is we have sort of carved out some portions of our platform that are using the same underlying technologies.
+Sometimes they are making their own specific sort of assays in order to increase the rate we are validating hypothesis in machine learning algorithms.
+So we have a th-- a, a component called the data foundry, which generates data for the purpose of making machine learning model better, includes agents, includes our psi model, includes our core models elsewhere as an additional channel of data that's coming in.
+Some of the data we are buying, some of the data we are generating. When we can buy it and we trust that data, we buy it. When we can generate it, we generate it.
+That's sort of also a benefit of people when we are opening it up. People are using our Phi platform. When they use it, they can also click through and, like, get data injected into our system.
+So if they're willing to wait, that data can come back to you and basically improve your models specifically for- The purposes of your use case. And this is all for the problem of capsid engineering? No. No. Okay.
+So, so you were-- There's actually much more to this than just, like, engineering AAV capsids. Yeah.
+We think the A-AAV capsid sort of engineering problem, uh, one gen-- like generation one and two is sort of generation one being pure black box, generation two being black box plus these, like, gray box structural things.
+Those are solved.
+We are now moving into a regime where the capsids we are gonna doing-- we're gonna do is much more diverse and much more like the control at which we are doing this is getting sort of, in my view, insane.
+I would have not imagined we can get there.
+But a lot of the technologies we're building are already useful for other things too, so we are trying to, like, open that up a bit, especially to our network of partners who have adjacent problems.
+They might wanna design a payload, they might wanna shrink a payload, they might want to design a piece of DNA that goes into the capsid, and black box optimization can be very valuable there.
+All of these technologies are in the form of a platform now emerging out of Dino's work, and in order to make those technologies actually trustable, we are doing experiments to prove people, "Hey, we can do this well as well."
+So that's the core, uh, difference. So DinoSci, for instance, Sci one that we've published doesn't do capsid engineering. Uh, DinoSci, what is that?
+Yeah, DinoSci one currently is a basically protein design, general purpose protein design model. So it's AlphaFold-like model, but- Yes... it's with some constraint or some different domain of- Yeah.
+It's a so-called flow matching model. Gives you a specific type of control about how you generate a protein.
+It's built ground up in a way that, for instance, like other many models right now are going towards the all atom perspective, where they are trying to like, um, model all side chains, et cetera.
+What we were concerned about was a model that can also go up to the level of a capsid.
+A capsid is a fairly large protein, so for instance, there we made some trade-offs about not putting the side chains in, but getting most of the performance from the side chain problem in the model already.
+So we, we can instead scale more and sample the model much more cheaply than having to basically get that little bit of extra precision potentially in, in not in every case an all atom model is better than DinoSci, and in many proteins it's worse.
+Another thing was like specific conditioning, being able to change one part of the protein whi-by leaving the rest of it intact. You already see why that's important for capsid design.
+You don't wanna touch all of the capsid. Being able to condition directly on what you're binding, for instance, that was an additional piece that, again, you understand why it's useful for capsid design.
+For some other problems, it might not be as important.
+So these are all like baked into the architecture already, and while not all of those things are fully developed, the model is built to be very easy to f-quickly fine-tune and train for any particular use case.
+And our platform, Phi, enables that fine-tuning, et cetera, to also be done with very low degree of familiarity with these procedures because it sort of automates that.
+And the model is like we are making it-- There's a new version coming out for Sci that's just very fast to fine-tune and retrain and do inference on.
+So, you know, a biologist can order retraining, and then we might not even have the data in-house to like update it for them, or they can provide us with the data and then within twenty-four hours they have a new model that's state-of-the-art for their purposes.
+So this like sort of exploiting the advantages you get by having this loop fast instead of trying to make a model that's just zero shot amazing is part of the like bets that is counterposition. Yeah.
+I mean, th-this is again an-another theme of agentic science, is that it's almost like the anti-bitter lesson in, in my mind, whether or not that pans out, is that you, because you've kind of tackled the high level reasoning using these super complicated models, that you can actually get away with lots of small models and fine-tuning and other specializations in adding inductive bias while you're still not getting bit by, uh, sort of this, this overspecialization, because you can handle that by just- Yeah...
+allowing the agentic system to adapt it to the domain. Yeah. And, and maybe one thing to say is I think a convincing demonstration of scaling laws in biology is still not done.
+There are hints of it in different places that people look at it, but the, the scaling you see is not necessarily the sort of the thing that solves your problem.
+It's scaling in something, but it's not the thing that solves your problem. I think it's a fair bet to wanna discover that in some world, but that's a very capital intensive approach, and that's not our core mission.
+Our core mission is to help patients w-with genetic medicine.
+In that world, having these lightweight edge models that are easy to manipulate and easy to make fit for purpose, very easy and cheap to make fit for purpose, can do a lot.
+Instead of trying to build a model that like does all these problems at some floor level, you have this very flexible model that can just like solve your problem with a little bit of data, and that delay of a day or a week is acceptable to you because you're willing to wait that, because the drug itself is taking a year.
+So that's like sort of the bet that we are trying to solve for people that is s-slightly different than how you think about a language model, for instance, where like the general purpose is just part of the- Yeah...
+the purpose. The value proposition. Yeah. Yes. I actually was really interested. We-- Off camera, we were talking about how you two were roommates in, in grad school or something, and so I just wanted to back up.
+We haven't introduced you guys. Can you guys just give us the origin story? How did you guys-- I know that you were in the, the, uh, Church lab at Harvard.
+Tell us about how, how Dyno came to be and the journey from there to here. Yeah. So just very briefly, I immigrated from Iran in 2008 to the US. I was studying medicine in Iran,
+and I had this fantastic opportunity that my family got a green card, and at that point-- So in Iran, you go to med school right after high school. That's what I had done.
+Two years in, basically we got a green card, and it was a choice for me whether I get to immigrate right then or I have to finish my med school for five more years, and that would sort of endanger my ability to immigrate at all, because when you get a green card, you're expected to move right away.
+So I decided I'm gonna apply to schools here, and if I get into a good school, I would come. And the distinction for me was always, like, working in Iran would have been I would wanna be a doctor in some rural area.
+That's what my grandpa had done, like emigrated out of Iran to France in nineteen twenty, studied there as a surgeon, came back and went to a city that had no surgeons and worked there for his whole life.
+That was very inspiring to me. I felt like when I went to med school, that's what I'm gonna do.
+But then when the opportunity to go to a sort of world-class institution to do research opened up, I got into MIT, I decided, oh, this is like something that's like I can aim a lot for a more broad impact.
+And so that's when I moved to MIT. When I came to MIT, I sort of became a lot more interested in KoolAid because the, the, the MIT sort of vibe of going to study computer science.
+And part of it was that at MIT, when you start out, even if you want to major in Spanish, you have to take physics and math with everyone else who is there to study physics and math. So I started doing physics and math.
+Again, in Iran, I had focused on biology, and so I was like, "No, I-- this is much more new and interesting," and computer science was much more new and interesting to me, so I decided to switch in that.
+First week of MIT, there is-- I, I, I run into Adrian here- Before the first week. Before the first week of MIT. Perfect.
+[laughs] I ran into A-Adrian, who at the time was enrolled in Harvard, but happened to be interested in someone who was at MIT, so was hanging out with us at MIT.
+And that someone relationship with Adrian didn't last very long, but we became friends- [laughs] from that moment. Uh, but, um, that was what happened.
+I did my undergrad in CS and AI at MIT, and then when I was doing my master's, um, uh, Adrian had just started his MD-PhD at Harvard, and for a year, we, uh, were roommates.
+At this point, we had no scientific collaboration, though overlapping scientific interest. I started after my master's degree at Harvard, uh, a PhD in mathematical biology.
+At the first-- at first, I wanted to do origins of life from a mathematical point of view.
+I was very fascinated by this concept that you can think of biological sequences as solutions in a large space of possible solutions.
+So you can think about it like a galaxy, and the stars are the places that they're solutions and everything in between it is places that the molecules are dead.
+I was trying to understand the mathematical structure of this and how search in that space happens given that it's so strange. It's like so few things are functional and so many things are not functional.
+How does evolution actually tr-go through this, and how does even evolution come about in this sort of world? Two years in, I got interested in having actual,
+uh, physical evidence for understanding the space, and I met Eric Kelsic, who was our CEO, who was saying, "Look, I wanna search this space not with evolution, but with AI. How would it be different?
+So you've been trained in AI. You are really interested in this evolution problem. Can we find a way to work on this?"
+And it was very interesting for me because this virus that we worked on, Adeno-associated virus, is the closest thing to a non-living thing we could think about. It doesn't-- It's not even a proper virus.
+So viruses generally, you put them in a cell, they start replicating, and people argue whether they're alive or not because if it doesn't replicate on its own, it's probably not alive, according to most people.
+This one doesn't even rec-replicate in a cell on its own. It only replicates when it's co-infected with a different virus that is replication competent.
+So it's like needs help from not just the cell, but another virus too. So it's like as close as you get to- It's a virus, a virus. Yes. [laughs] Basically. And that's why it's harmless.
+It doesn't do anything bad in human body. It's like most of us has probably been exposed to it. So this was very interesting as a problem to me, and I had the sort of valuable skills to add to Eric's vision.
+And then over time, I became much and much more interested in sort of the application, and the problem was just so rich.
+As you saw, like we started black, black box, and then we got into structure-based methods and all of these things. It just doesn't get solved fully.
+Every time a new technology comes online, more problems appear that become attractive now and accessible to solve. So that's, like, really rich.
+I thought I would be an academic, but when Eric sort of told me like, "Wanna start this-- like spin this out, would you be down?" I said, "Yeah, look, like I wanted to work with really smart people.
+I want to work on something meaningful, and I want to work at the edge of knowledge." This sort of checked all of those boxes, and Eric had independently been talking to Adrian about starting a startup.
+Again, we didn't overlap scientifically at all, and all of a sudden I was like, "Wait, Adrian?" Like- [laughs] "My roommate Adrian?" He's like, "Yeah." [laughs] Yeah.
+So that, that was what, um, basically, like sort of started this moment about, uh, ten years after I first met Adr-met, met Adrian.
+Uh, so that, that's the sort of origin story of Dino, and I can go more into specifics of Dino, but for now I'll pass it to Adrian about his life. Yeah. So, so, so I grew up in Montreal.
+I got completely nerd sniped in two thousand three 'cause it was the fiftieth anniversary of the structure of DNA. I was at like the science fair, and they had this event, and I just like fell in love with DNA.
+I was like a huge nerd growing up, doing science fair stuff. My thing then was like building DNA computers. Like if you can have DNA sequences that interact to do computation, that seemed really cool.
+Went to Harvard to study physics, met Sam right then. But I also wanted to-- I knew I wanted to study biology. Like biology was the squishy, cool thing. I loved being in the lab.
+And there was this department that was a lot of physics expats doing biology called systems biology, and I was like, "Well, that sounds really cool." I'm like learning, majoring in physics, but I wanna do biology.
+It seemed like my, my tribe. So I joined a lab there. That's also where I met our co-founder, CEO Eric. He was a grad student in that lab. It was a lab that was studying microbial evolution.
+And what was really cool with that is we were at the very forefront of techniques Like we are right around then is the same department that George Church is in.
+So you can see the kind of technological diffusion right as sequencing is coming online, and we're a microbial biology lab.
+Like, we take sugars to make powders to make microbes grow, and you're not working with a lot of cash. And there's-- that was actually really cool to see this thing of multiplexing.
+You're like, "Oh, you could do an experiment." It's actually very expensive to do a sequencing run, but you can test so many things in parallel.
+Wait, it's so funny you say it's expensive because now NGS is, like, the cheapest foundational- Yeah... technology for- Yeah, but in, in two thousand and eight when you get, like,
+thirty-five mer reads for, like, thousands of dollars- Oh... that's actually-- and for a microbial lab, that's super expensive. It's not a cancer biology lab.
+But that actually forces-- like did the classic, like, force creativity phenomenon. Eric was at the very cutting edge of this.
+It's, it's where I got pilled on, "Oh yeah, you should just-- whatever you do in biology, you should multiplex it by default."
+I really wanted to translate these things, so I, I trained as a MD-PhD 'cause I wanted to understand, like, it's cool to do this in the lab. How do you actually get it to a person? Like, who is that person?
+What's their story? Like, that, that was, like, super, super grounding for me as well. But during this time also, like,
+working with Eric, like, um, there's a year where I'm roommates with Sam, and I'm, like, working with Eric on, uh, pitch competitions. Like, I grew up in Montreal. It's not-- it's a not super entrepreneurial place.
+Like, you're not thinking by default startups. Eric had spent just enough time in California to be like, "Hey, there's this playbook- Let's start a company. Yeah. [laughs]... and it looks pretty cool."
+I was like, "Wow, that's interesting." And we're doing, like, pitch competitions, and we, we knew we had this affinity we wanted to do together.
+And at the time, we knew we wanted to do something around pooled synthesis, pooled readouts. What do you do with it? Unknown.
+But years later, Eric essentially comes back at some point, he's like, "Hey, I found the thing. Like, the thing to build is AAV, and here's why. Also, I'm working with this AI guy, you know, Sam." And I was like, "What?
+[laughing] My Sam? That's great." But yeah, and then we, we start the company. The core foundation of our company was also it was just very clear people wanted this.
+Like, people had talked and, like, Eric had zoomed in on is this problem important and had talked repeatedly to pharma and academics and gene therapy that were like, "This-- we're so stuck on this thing.
+If you could solve it, we'd love it." And there was proof of principle that there was a business to be built here. And so the core thesis of our company when we started was not just let's have fun with technology.
+There was a lot of that too, but it was also just a very tangible problem of if you solve this, we will use it, we'll pay you for it. And we had-- So you know, we started the company in twenty eighteen.
+Within three years, we had four large pharma partnerships in three different organ areas. That's because we, like, picked an important problem.
+And then in the years since, we were able to solve that important problem, like actually give solutions that our partners were like, "All right, we're gonna build a gene therapy on this.
+We'll take a license, build a gene therapy, bring it to the clinic." That's underway.
+It's advancing now, and since then been able to, having created these solutions, having that proof of concept, just broaden the, the types of partnerships we do with, you know, small biotechs, with nonprofits or, you know, even those individual parents we mentioning, which to me is just so energizing to, to, to get to do that in terms of just having the, the tangible impact.
+Just to roll the clock a little bit back to the scientific pieces that brought together Dyno was that, so, so we start around twenty fifteen with Eric trying to sort of de-risk this scientifically and sort of see what the opportunity is.
+There was like a little bit of a-- So the threat of trying to do multiplexing in vivo really effectively was one part, and that part was mostly being pushed forward by Eric and a bunch of our collaborators in Church Lab.
+That one bank in Church Lab that had these f-folks that are trying to m-marry multiplexing and machine learning has three companies out of it, so it's Dyno, Manifold, and Nabla.
+All of these sort of worked in the same bank together. Really amazing folk, everyone, um, but different problem selections.
+The piece that Eric did was this first complete map of single mutations on AAV, which meant you understood the effect of every single, not just amino acid substitution, but codon change across the AAV.
+That itself was sort of a bitter lesson experiment because a lot of the labs who are working on AAV, they would pick a small window and try to, like, sample it and make theories about it, et cetera.
+I remember the first time Eric just showed the full deep mutational scan of the virus in the conference. A bunch of people who were grad students were like, "Oh my God," like, "this, my PhD is gone."
+[laughs] Because just that this whole tranche of data just, like, did all the analysis at once.
+And one of the things that was interesting about it is that particular approach also revealed that there was a gene in this virus that people studying it for fifty years had never noticed it.
+And it was only noticeable because once you made these changes, you realize there's some codon changes that is suggesting that things that shouldn't be breaking are starting to break.
+And there was like a, a accessory gene called MAPE that basically helped with the assembly of the capsid and at the time.
+Again, fifty years of studying this virus intensely, no one had noticed it, and it was just like a matter of scaling to understand this.
+Then in parallel, what we were-- what I was doing was trying, as I said, like different generative models to see which one of them are gonna be useful for protein design, and then trying to understand for, for the longest time, Eric's, like, assignment to me was like, "Can you make AI-driven biology super Darwinian?"
+So people were doing, um, directed evolution at the time and selection, um, and I was trying to build theoretical models of like, how f- can you speed this up with an algorithm that has access to some- A sort of insight into where you should take the mutations Directed evolution?
+Directed evolution means doing to bacteria and viruses and all these like small molecular things what humans did to dogs. Basically take wolves-- or what human did, did to wolves.
+Take wolves, pick them, pick them, pick them in the way you want- Okay... generation by generation- Yeah... and you end up with a dog that does the thing you want it to do. Okay. You do the same thing with viruses,
+you hope you get to a particular thing that you want to do. But just what like with dogs, when you select them to look like a bulldog, they're gonna have hip problems.
+With directed evolution, when you select a virus to go into a, a particular organ, it might develop some nasty things that you didn't want to do, and then as you try to select it out of it, you might still end up with some other problem that you didn't want- Yeah...
+et cetera. How can you avoid that altogether by being more principled about all the constraints I want to have, I'm gonna measure them, and I'm gonna build a model to make the, make it one shot like that.
+Critically directed evolution applied to capsid engineering is what people did before AI. It's also applied to many kinds of proteins. So if you have a protein, you make changes at random.
+If you're able to have an experiment that selects what works better, and you can repeat this, you can just iterate and go from wolf to dog.
+But that's just, like, really hard to get right, and it-- and in the place where it breaks immediately is when you do something f- as a physical selection, you can only select on one dimension at a time.
+And so then what happens inevitably is the shortcuts are gonna sacrifice the other dimensions to make progress.
+And actually making multidimensional progress is key, and that's-- goes back to making molecules that do something you want. You just care about a bunch of parameters. To be clear, no shade on directed evolution.
+It's an amazing technology. There was a Nobel Prize for it. Frances Arnold in particular who developed it, has caused a major revolution, and I think it's actually quite a strong technology. Beating it is very hard.
+I lost a lot of hair trying to do it. [laughs] I, I didn't lose it. My g- I grayed out, so [laughing] that's...
+Uh, but, but I would say, so I don't think it's fair for people to say machine learning just improves over directed evolution by the sake of being machine learning.
+Actually, if people don't-- can't show you that they can do better than directed evolution, you should ask some serious questions because, um, directed evolution is a very cheap and effective technology.
+For our problem, which is multidimensional optimization, et cetera, we believed eventually machine learning ought to win, and that's been my assignment.
+And for a few years, again, at Dyno even, we were like, "Are we actually making enough progress to justify all this additional compute and research on top of directed evolution?" So we don't do directed evolution.
+There are labs that do so-called machine learning-assisted directed evolution, which is a little bit different. It's like trying to get data from these rounds and, like, make m-mutations slightly more biased, et cetera.
+But we are basically just thinking about how do we design mutations and w- how do we jump within the sequence space to the locations we want. That's actually why Dyno is called Dyno.
+It's about, like, skipping the intermediate steps. It's a rock climbing move when you're jumping from one handhold to another, so that's the, like, sort of-- that's what we're doing in sequence space, is making a jump.
+Uh, and that's- And that's why the logo is a, is a- It's a mountain... mountain. Yeah. It's a mountain, and you have a path that, like, you're go- shortcutting up the mountain instead. Yeah.
+So that's-- we have a lot of mountain-themed, uh, uh, uh, jerseys. Are you all rock climbers? Uh- No... it's a common question [laughing] and, no. I'm trying now to...
+But we do have a rock climbing but-- wall at Dyno, and that rock climbing wall also is set up so you can do a dyno in it, a d- pretty difficult one, so if you ever wanna try it, [laughs] just come.
+You can come there and hurt yourself and see what we're doing. Yeah. Yeah, if you feel like you're ready for it.
+Yeah, that, that's the components, and we had a collaboration with Google Research at the time to build machine learning models to design viruses that are highly differentiated from what the ones that were originally the ta- training data.
+Those weren't really focused on making the virus function much better. That's what we really focused on when we got in at Dyno, and that is the sort of core research that we've been doing.
+And again, many different problems, many different technologies have come to help with those problems, but the, the sort of frontier of research has kept being expanding even when we solve the problem, it's like, "Oh, now we can do this other one.
+We can, we can now change the capsid to not be immunogenic," or, "Now we want to-- we went to a hundred fold or a thousand fold, we wanna go to ten thousand fold and a million fold. How do we get from here to there?"
+Even is, isn't-- is it even possible?
+When we started at Dyno, we really didn't know if you can go from a virus that doesn't make it really into the brain to a virus in a, in a primate to a virus that was, like, a lot, lot better.
+That was, like, just a bet we had to take, and that's really exciting. It's like, this is really keeps-- gets my adrenaline, like, up.
+But the problem is it's really slow burning, so it's like you have to keep it up and then go over a long time to, to know whether the jump you made made sense or not.
+So that's the sort of tension here and the, the characteristic. The question that I'm gonna dive back into- Yeah... the biology here.
+The, the, the multiplexing experiments that you're doing and you, you're adding these capsids to the non-human primates, how do you get the diversity that you need so that you can run into some number of capsids that make it past the blood-brain barrier?
+Right? Like you can imagine just doing that randomly- Yeah... is, is randomly enough? Or- No, random is not enough at all. Eighty percent of single random mutations break the capsid from the first step.
+You don't even get to go into a monkey. Yeah. You just- Right... completely break.
+But if you sample them more intelligently, you can make actually up to tens, tens of mutations, even hundreds of mutations, and keep the functionality the same.
+The question is, can you add the, those critical five or ten that are going to create a much, much stronger- Function. Now, there's two things to what you're saying. The core thing was DNA synthesis, right?
+Like, we don't do billions of examples, we do hundreds of thousands. All of our-- those are designed by machine learning.
+As Adrian said, the tolerance for us making viruses that don't even assemble is pretty low on that side of the aisle.
+But we also have to push our models to the limit always, so then there's an inevitable, like, ten percent or twenty percent failure rate, but that's not because the model couldn't-- we could, we could design easy things and all of them would do okay, but that's not e-enough.
+We need to do hard things that some of them are doing fantastically.
+And that's where DNA synthesis, we just print the things that we think we are worth, and it's sort of a portfolio optimization problem of are we placing enough bets in different mechanistic thesis.
+It's, it's a hypothesis testing- Mm-hmm. -massive parallel hypothesis testing experiment, and there's a portfolio of those hypothesis you're optimizing.
+And then one more thing to say, and this was early in the conversation, but the DNA that's carried by the virus is also carrying traces, it's like barcodes, different barcodes that are added in different stages of how far it made it through the process.
+So that at each step, basically, we can, we can-- once, once we measure out the DNA, we not only learn the shell, we also learn the sort of progression of that shell through this process.
+And each event of transducing a cell has a unique identifier for us so that we can-- that's the thing that gives us power.
+We're like, "This thing has a hundred thousand unique identifiers that we know this event happened a lot, a lot to this particular protein." To be-- Just to put some, like, practical numbers,
+you inject about a trillion particles into the animal. We do these molecular tricks so that it's a fair assumption that any particle you have will have a fully unique identifier in it.
+Birthday paradox, they'll have some collisions, but, like, it's a reasonable assumption, and you can read that. So when you actually measure in the monkey brain, you don't just detect, like, oh, this thing is there.
+You have actually a, like, digitized, I have see- detected these many events of these particles that, like, went in.
+And that's-- that resolution of measurement is, is critical to being able to find what works, and then also understanding, like, just very quantitatively how these things do to then bring this back to the models and asking it to be like, "Cool, that's great.
+You did a hundred and eighteen fold better relative to benchmark. Jump higher in the next run."
+Not to go too deeply on this, but so you mentioned that, if I understood correctly, multiple barcodes basically that get kinda added on together as different stages of the process unfold.
+What are those stages that you're talking about that, like, sort of you can check, checkpoint for lack of a better description?
+So, so the, the simplest way to think about it is the protein shell itself is, is actually bigger than what you can synthesize economically at scale in one shot.
+So you have to do clever molecular biology to synthesize the areas that you're designing and putting it together. Different cloning steps.
+We very early had this almost as a principle of-- like, faith principle, is if, if you can barcode something, you should. So every step of molecular biology adds a barcode.
+The reason we do this is very practical, is every step of molecular biology is also gonna have some degree of randomness. Typically, that randomness is just gonna break stuff, and you actually wanna track that.
+You actually can follow a lineage of barcode and notice that of the millions of DNA molecules that were getting cloned, this subset identified by this barcode had this error, and you can identify that and then actually filter out in your data, 'cause that's gonna-- that's, like, a little bit of poisoning in your data.
+You actually wanna figure that out. By the way, in some cases, the mistake might not break it and actually just add a little bit more diversity.
+And in some cases, that little bit more diversity is actually interesting and, like, actually gets you something.
+You're like, "Oh, cool, we designed all of it plus one mistake, but the selection picked it up," and you're like, "That's, that's neat." You know, that's extra data.
+Or it gives you the counterfactual already, like, you know that that additional mutation made it worse, made it better. Yes, yes. Like, it gives you counterfactuals, for instance. Yeah.
+All of those steps, because they're, like, physical molecular steps, we get to do this barcoding, and we just get to read it out. And then in the process of actually, like, going to the animal, you manufacture the virus.
+That's a very strong checkpoint. Like, you measure that, and that's where you see, like, what fraction of the stuff you made and predicted would work.
+You know, you're never gonna synthesize something you predict is not gonna work except as a control. What fraction actually packaged, and what does that tell you about your models?
+What does that tell you about the distribution you're exploring, and, you know, how do you advance to, to the monkey?
+I actually wanted to hear, y-you guys did some benchmarking with, with Anthropic, and I wanted to hear about that and sort of bring it full loop with the agent conversation. Yeah. So maybe it's helpful to just say a few
+ground setting things is w-we are interested in the performance of frontier models, particularly because it helps us move very fast towards a drug.
+We are also designing a complicated viral protein shell that can do very specific things in the body. So we are interested in understanding how good the reasoning models are.
+Places like Anthropic and OpenAI, we work with both of them, are interested in understanding whether specific capabilities of these models about doing things to viruses, for instance, is something they should be monitoring and sort of controlling for before a model is released.
+So there's this natural sort of synergy between our objectives.
+Obviously, also as people who are building this technology that enables, again, in a completely harmless virus, a gain-of-function We want to make sure we do it in the maximum responsible setting that is not enabling, uh, anyone to use this technology in a way that would be harmful.
+I don't think anything we've built to date is going to be a highly-- anything that's, like, at least public is gonna be a thing that has a high risk, but it's something we're genuinely always paying attention to.
+So there's this benefit of being able to measure a very complicated
+trait in an actual organism in vivo, the effects in non-human primates, and then checking if any of these models can predict any of these steps that, uh, in a way that is surprising or unexpected.
+That's how this original interaction started. We collaborate with Anthropic, uh, and OpenAI also for beneficial use.
+It's not just safety evaluations, but what we wanted to see if these models can basically predict some of the steps of our process. And we are not really giving them a lot of data.
+What we are giving them is actually an eval.
+That is, we are just being like, "Okay, this is a-- because as, as, as a, as a company, we have become very sort of proficient at calibrating the difficulty of a biological task and the criticality of that specific task and the ability to be very precise about your designs."
+So what we are trying to do is saying, "This is a collection of tasks we have. This is what it evaluates. This is how hard it is for human biologists, how much expertise goes into this, how much money goes into this.
+How is the model reducing that bit of work? And if that bit of work is reduced in a way that can be generalized to other things, they're worried about it.
+If it's reduced in a way that is beneficial to us, we are really excited about it." That's what, like, the exchange is roughly about. So that's the sort of core thing.
+And so with Anthropic and OpenAI, we have some data sets that we have given to them.
+One data set that was very early on used for both of them was actually, we had interviewed a lot of amazing people over the years at Dyno from 2018 to, um, like two years ago, one year ago, before the agents started getting very good at doing these interviews as well.
+But we gave these to OpenAI and Anthropic and looked at how their reasoning, et cetera, is different, uh, from humans and how well they can solve these problems that we gave humans two hours to solve.
+And you know, now, by now, basically, uh, the, the, I think Opus five point five really crushes it at this point, so it's beyond any human level ability, uh, but it took a while to get there.
+Clarifying, this was, like, in the interview process, this design challenge for ML scientists, you know. What was the design challenge? So the design challenge was basically we had a hidden arbitrary,
+um, synthetic landscape, which is just a relationship between a bunch of synthetic RNAs and their function. And we had a simulator in the back end, so when someone designed some new RNAs, we could measure it.
+So we gave them some synthetic data, we get a test set, can you predict this test set?
+And then can you, using this, like, data that we've given you for training, design a new RNA that on this landscape is better than anything you have seen before? So it's sort of like a Eterna or something. Yeah.
+But like an RNA folding problem or like an RNA- Yeah, yeah, yeah. Correct. Yeah, yeah. Okay. Yeah. So but the, the, you know, the way it's constructed, it's very hard to guess what it is.
+It's actually, like, just private to me. No one else knows what- [laughs]... what the, like, objective function is. Um, but that's the-- we, we used it to evaluate whether people can reason well.
+It wasn't really about getting the highest, highest score, but, like, most candidates had this sort of motivation to score as highly as possible when it's possible.
+And, you know, so that made a pretty cool natural experiment with these reasoning models. First time I tried any agents on it, like, was 2022, 2023.
+It was like a year after, and the m- the agents wouldn't be like we're at the bottom of the human pile. But over t- uh, the first time maybe Anthropic tried it, I think it was like the seventieth, eightieth percentile.
+Now it's above the hundredth percentile, basically.
+Uh, so and, and again, these people, I would say, started multiple very famous companies, were leads of AI, and, like, they eventually became the people who took this-- became very successful AI scientists.
+So there's no, like, collusion between the humans then. So it was like very, very high quality cohort of experts and then a natural experiment.
+And then aside from that, it's like this prediction of viral functions specifically that we've set up in small experiments that tell you whether a specific task is being achieved by the models yet or not.
+And thankfully, I would say the models are getting a lot better, a lot faster than you think.
+So I would say consistently what I think is we underestimate the capabilities, and that means we're likely underestimating the risks. But it's not yet at a place where I'm like, "Okay, things need to stop."
+I think the benefits are still clearly, uh, above the risks.
+But as a person that's working in this field and, like, we're making these drugs and we understand that some of this has, like, other implications, I think this is a place that is worthwhile spending energy and effort in aligning, uh, their capabilities with what the human society actually wants.
+I guess one thing that we've heard is that it makes sense for the people who are designing the generative models to also be designing the discriminative models that are used to detect, uh, you know, sort of bad actors.
+Have you guys thought about this? I would say not in the general purpose sense.
+We are focused on building models that can help make drugs, but there are bottlenecks that are highly valuable for us and also potentially valuable from a security perspective.
+As an example, we are pretty good-- So for the purpose of understanding capsid Safety, what you ought to understand is whether a capsid sequence is gonna bind to some receptors you don't like.
+It's gonna go places you don't like, right?
+If you give me a sequence that is gonna bind to a receptor for other reasons, they-- so someone's designing a sequence that is submitted to you and the stated purpose is X, and then you have a predictor that tells you, "This X is also binding all these other receptors.
+Are you sure?" That can raise a flag for biosafety, it could raise a, a flag for toxicity of any drug, and obviously is useful for us to evaluate the safety of our own capsid.
+In that sense, we are building some algorithms that can help with this, and that would be useful for anyone who's trying to, like, just say sanity check a protein.
+But if you say, "Are we, are we building a service that can capture any type of protein from any ba- wrongdoing?" That is sort of beyond the scope of what Dino's focused on.
+But the general purpose, uh, advice that we can give these labs can be useful for them to build them as well. You know, there are choke points, as you- Yeah...
+mentioned, in which a bad actor might-- especially a bad actor who's enabled by agentic AI- Yeah...
+or something, where they might not have had individually the capability of doing something, but that because of the availability of agentic AI plus synthesis, plus whatever, they become e-enabled.
+But there are these choke points, like the synthesis is- Yeah... probably an obvious one. Yeah. And, and the lab also. Like, like I think, I think one thing that people underrate is, like, how hard lab work is. Yeah.
+[laughing] Yeah. Like it's- Yeah, no. Only people who haven't been in a lab. Only people who haven't- Yeah. [laughing] Or worked with someone in the lab. Yeah.
+The, the analogy I like is, like, just, you know, try to make a French omelet. Like all the best- Yeah... chefs have published books telling you exactly how to do it. You follow the steps, you're like, "What is..."
+You stick it straight in the trash, right? Yeah, that was, that was what they made. [laughing] And like most lab work is substantially harder than that. Yeah.
+That said, as we get better and better at, like, automated lab- Yeah... cloud labs, you can imagine the gap there- Yeah...
+actually shrinking, but that also then becomes a, a, a bottleneck that is important to reflect on, like the DNA synthesis. Also actually synthesizing the piece of DNA is not trivial.
+It's definitely a place where the-- much like cybersecurity, like the offense has a kind of very different set of advantages relative to the defense.
+And it's unfortunate that creativity favors the offense here actually, 'cause you can just come up with all sorts of ideas there. That is all I have for questions about Dino in particular.
+So we also like to ask at the end of episode two questions, one of which is, if you could remove by fiat a bottleneck in your industry, it doesn't have to be exactly related to Dino or whatever, what would that be?
+I think to me, a big one I see has to do, and there's movement in this, is, um, we've categorized, we've conceptualized genetic medicines as medicines, as like drugs,
+when I think the analogy of a genetic surgery is much better.
+And there is momentum behind this, but I think the challenge is, yeah, like look, if you go buy a drug at the pharmacy, you have every expectation that it should just never harm you, and the field should spend, you know, decades if it takes to guarantee that that's true.
+That's just not the way surgery operates, right? Like the-- if you think about the number of lives that have been saved by a kidney transplant, very high. If you think about the number of times it was attempted
+until the first one was successful, is also very high.
+But I think everybody involved, from the patients to the surgeons, understood the risks and, like, the, that, that doing nothing is a decision that has negative consequences, and that in some, in many places with genetic medicines, genetic surgery, actually, you have a very similar principle.
+And having an approach where essentially the way the genetic medicines field is treated is any time any surgeon anywhere has a fatality in his operating room, everyone goes like, "Yeah, we should just stop the thing with the surgeons.
+Like, what are they doing?" [laughing] And, and that's, that seems to me, like, drastically incorrect. Yeah. There's also some places-- that's like one area around, like, how we view it.
+There's a lot of momentum behind this idea, which is-- I think wanna endorse. And then the other part also has to do with the way we think about manufactur-manufacturing and similarity.
+Like a place where many genetic medicines get stuck is requirements that are like, "Look, you have to prove to me that you can manufacture this thing," which is more complicated than like a NVIDIA GPU, "and you can get to this wet, squishy thing, this, like, degree of reliability."
+And then there's foundations that are like, "I don't understand. I need to make like t-three batches maybe to cure everyone who has this disease.
+So you setting a bar to show that I can do it a hundred times, that kills me, 'cause it's gonna cost me millions of dollars of R&D to do this, when what you should really ask is can I do it three times and can I just make sure three batches are safe and good enough to go?"
+And that change, I, I also-- it's also encouraging we're seeing regulatory flexibility and interest in, like, adapting to the problem. That's gonna have a huge impact. Yeah. Amazing.
+I'm gonna be a little meta, but our presence here actually is targeting the bottleneck that bo- I think is most important to me, which is, um,
+unfortunately, biology is a place where the excitement comes after you set up a lot of ground layer, uh, sort of informational ladders and say, "Okay, like, this is what gene therapy is, this is why it's important, this is what the next step is, this is what the next step is."
+And it's sort of hard to get, especially in the world that we are in now, where attention is fairly limited, it's hard to get to the, like, punchline, exciting piece of why should we pay attention, why should we put resources in this, and why the impact of it is really wide.
+Like, either you skip to the end and people are like, "I can't tell if-" You are making any sense or you're a complete fraud, or you don't skip to the end where otherwise you need a long window to make that case to someone.
+And I think a lot of the attention, both in drug development but also in general, like where AI is being like heralded and applied, goes to me-tos, that basically I'm just also following some template that I-- everyone else already knows and that has worked even in applications of AI and biology.
+It's like, "Where's the scaling law? Where's the scaling law? I'm just gonna like dump money there, and like that's gonna solve my problem in a way that I don't need to justify how it connects to the actual outcome."
+And I think as a society in this period particularly, we are bottlenecked on paying attention to bets that pay longer-- pay off longer term for a-all of the humanity, and it's not just the reasoning models are gonna come and solve every problem.
+I have a lot of faith and hope in reasoning models, but the physical layer is a different beast, and it requires actual interaction with the world to be able to make a big difference.
+So I think that's the core thing is like a shout-out to all the people who are doing biology today, especially the people who are like have a lot of expertise that would be short-term valuable to a lot of these other efforts.
+But I think the
+core thing as a society is that we are paying attention to a very s-small set of ideas and bets, and I think those are, while valuable, over-attended, and a broader set of sort of portfolio of bets is going to be much better for human future, um, in particular if we care about the quality of life that we want to bring about.
+So just-- Can you just describe what that landscape looks like a little bit? Obviously, I'm very much speaking about my own philosophy. I've made a company with this philosophy- Yeah.
+-so it's like highly like bought into my own ideas, so like... But at least you can say that I've like put my money where my mouth is, right?
+Where the learning and the improvement of human health comes not just from building a massive scalable model and putting all the dollars in compute, it is to put a lot of dollars in interacting with reality, and then that interaction is gonna create expertise and loops that are gonna be self-benefiting.
+We're gonna interact with patient groups. We are partnering with a lot of biotechs. We're partnering with patient groups. We have a con-conference, genetic agency technologies conference coming up.
+We've done it last year as well, bringing an ecosystem of people together that are trying to solve all the remaining problems in this space to make an ecosystem sort of stand up.
+I think this template is applicable not just to genetic medicine. It's-- Genetic medicine is particularly suitable for it because of the modular nature.
+The reasoning can be sort of modular, the payloads can be modular, the capsules can be modular.
+But a lot of biology just requires interacting with, with the world and the patient to understand why a specific interaction with the world is valuable versus another one that is not.
+It's just not just putting mon-money into compute. And then the other question, which is you've kind of answered, but, but, uh,
+give you an opportunity to maybe give a pitch for something is o-one takeaway that you'd like guests to have. I think mine is one of optimism
+nonetheless, that there is a lot of new ways we can make life better for humans and for beyond humans, hopefully.
+Uh, and I think the barriers are actually less technological, which to me doesn't mean there are no barriers.
+It just means there's more agency in the world to be applied here and make a change if people actually wanna deploy their effort and energy to it. So that's the core thing.
+I think there's a period, we call it genetic agency. There's a period of agency that's coming overall in the world with LLMs, with ideas, with intelligence being abundant, but also with data that's being generated.
+I think that's, to me, that, that agency brings a lot of optimism for me. So I am not one that says all jobs are gonna be lost.
+I do think there's gonna be a sort of shift, societal shift, and that is important we should pay attention to.
+But for my takeaway is that a lot of promising eff-- like promising opportunity lays ahead of us, and we shouldn't discourage people and make them sort of pessimistic about what comes about because that itself is a self-reinforcing loop of people like disengaging with the opportunities that exist.
+I think we're sitting at these three inflection points technologically, and I think the odds of just having a lot of cures are coming.
+And I think it's gonna be really interesting in the ne- in the coming years, we are gonna hear repeatedly there's some disease you-- most people have heard the disease, maybe know one famous person who has it or maybe heard about the Ice Bucket Challenge a few years ago, and they just know it's bad, and they're gonna-- and the next time they hear about it, the next update will be like, "That's cured.
+That's coming." It's actually really exciting. The other thing we're gonna hear about, which is gonna feel really new, is we-- is, um, there's many diseases that are very rare, like affect a few people.
+What's interesting there is actually for some of those, I think we're actually gonna like eradicate it. We're actually gonna cure it in everybody who has it. Easier when there's twelve people who have it.
+[laughs] But I think that that's coming. Like the technology is set up, the will is set up, the, the costs are coming down enough, and I think that's just gonna be super energizing and paying attention to it.
+It's just, it's cool. Biology is just so cool.
+Maybe I wanted to land this point, which is we can take care of the technology for the most part, but that's not the whole thing, and engagement from people beyond just the people who are trying to solve the technology and build the ecosystem is gonna be an effective change maker in here.
+So the opportunity to make change doesn't, doesn't require you to be an expert in gene therapy or disease or anything. It just requires engagement. Yeah. I mean, that's really a, a great outlook I, I think I
+.
+I hope that your, your prediction comes true. Adrian, Sam, thank you so much for joining us today. It's been really, really interesting for me. Thank you. Thank you.
